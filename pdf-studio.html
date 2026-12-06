@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Letterhead &amp; PDF Editor Suite (Edit PDFs, Images↔PDF, Merge) — by Rajab Ali</title>
+  <meta name="description" content="Edit text, dates, names &amp; tables directly on top of your original PDF or Company Letterhead without breaking logos, Arabic headers, stamps, or paper colors. Plus Images to PDF, PDF to HD Images (.ZIP) &amp; Merge PDF." />
+  <meta name="theme-color" content="#060B18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/app-icon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pdf-studio.css" />
+</head>
+<body class="tool-page">
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Back to Rajab Ali Portfolio">
+        <span class="brand-logo brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Rajab Ali</span>
+          <span class="brand-sub">VIP LETTERHEAD &amp; PDF STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="offline-status-pill mono" data-offline-badge title="100% client-side — your documents never leave your device">
+          <span class="offline-status-dot"></span>
+          <span data-offline-text>100% Browser Private</span>
+        </span>
+        <a href="image-compressor.html" class="btn btn-ghost btn-sm nav-desktop-only">Image Compressor</a>
+        <a href="qr-studio.html" class="btn btn-ghost btn-sm nav-desktop-only">QR Studio</a>
+        <a href="invoice-tool.html" class="btn btn-ghost btn-sm nav-desktop-only">Invoice Tool</a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Portfolio</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark and Light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="tool-main">
+    <section class="tool-toolbar-wrap">
+      <div class="container">
+        <div class="tool-toolbar">
+          <div>
+            <span class="section-kicker mono">// 100% TEMPLATE-PRESERVING · ZERO SERVER UPLOAD · FREE VIP SUITE</span>
+            <h1 class="tool-heading">Visual Letterhead &amp; <span class="gradient-text">PDF Studio</span></h1>
+          </div>
+          <div class="privacy-pill mono">🔒 Logos, Arabic Headers &amp; Stamps Stay 100% Intact</div>
+        </div>
+
+        <!-- 5 Clean Rock-Solid Tabs -->
+        <div class="suite-tabs suite-tabs-5" role="tablist" aria-label="PDF Studio Tools">
+          <button type="button" class="suite-tab active" data-suite="visual-editor" role="tab" aria-selected="true">
+            <span class="tab-ic">✏️</span>
+            <div><strong>Visual Letterhead Editor</strong><span>Auto-Font Match · Erase · Crop Logo</span></div>
+          </button>
+          <button type="button" class="suite-tab" data-suite="pdf-to-word" role="tab" aria-selected="false">
+            <span class="tab-ic">📄</span>
+            <div><strong>PDF → Word (.docx)</strong><span>Fast Clean Word Export</span></div>
+          </button>
+          <button type="button" class="suite-tab" data-suite="img-to-pdf" role="tab" aria-selected="false">
+            <span class="tab-ic">🖼️</span>
+            <div><strong>Images → PDF</strong><span>100% Offline A4 Builder</span></div>
+          </button>
+          <button type="button" class="suite-tab" data-suite="pdf-to-img" role="tab" aria-selected="false">
+            <span class="tab-ic">🎞️</span>
+            <div><strong>PDF → HD Images</strong><span>300 DPI PNG/JPG + .ZIP</span></div>
+          </button>
+          <button type="button" class="suite-tab" data-suite="merge-pdf" role="tab" aria-selected="false">
+            <span class="tab-ic">📑</span>
+            <div><strong>Merge PDFs</strong><span>Combine Multiple PDFs</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Global Progress Banner -->
+      <div class="progress-banner" id="progressBanner" hidden>
+        <div class="progress-head">
+          <strong id="progressLabel">Processing...</strong>
+          <span class="mono" id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           TAB 1: VISUAL LETTERHEAD & PDF EDITOR (TEMPLATE-PRESERVING!)
+           ================================================================== -->
+      <section class="suite-panel" data-panel="visual-editor">
+        <!-- Initial Upload Screen (Hidden once a document is loaded; can always click Change File) -->
+        <div id="veUploadWrap">
+          <div class="studio-two-col">
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>Upload Company Letterhead (PDF or Image)</h2>
+                <span class="autosave-pill mono">PIXEL-EXACT</span>
+              </div>
+              <div class="dropzone" id="veDropzone" tabindex="0" role="button">
+                <input type="file" id="veFileInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/bmp" hidden />
+                <div class="dz-icon">✏️</div>
+                <h3>Drop PDF or Letterhead Image Here (or Press Ctrl+V)</h3>
+                <p>Supports multi-page <strong>PDF, JPG, PNG, WebP</strong>. Your original logo, Arabic header, cream background &amp; stamp stay 100% untouched!</p>
+              </div>
+            </div>
+
+            <div class="editor-card tip-card">
+              <div class="editor-card-head">
+                <h2>How Smart Letterhead Editing Works</h2>
+                <span class="mono muted-tag">3 EASY STEPS</span>
+              </div>
+              <ul class="vip-bullets">
+                <li><strong>Zero Template Damage:</strong> Original PDF/Image locked base rehta hai — Arabic calligraphy, red lines, logos aur stamps ka ek pixel bhi kharab nahi hota!</li>
+                <li><strong>Smart Auto-Paper Color Cover:</strong> Purane Date, Name ya Project ke upar box drag karo → tool khud paper ka exact color (cream ya white) sample karke purana text smoothly hide kar deta hai aur naya crisp text likh deta hai!</li>
+                <li><strong>Editable Employee Table + Stamp:</strong> Purane table ke upar naya editable table ya stamp lagao, aur 1 click mein <strong>Original-Looking A4 PDF ya HD PNG</strong> download karo!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Visual Editor Workspace -->
+        <div id="veWorkspace" hidden>
+          <!-- Top Action Bar -->
+          <div class="ve-topbar">
+            <div class="ve-tools-group">
+              <button type="button" class="ve-tool-btn active" data-ve-tool="cover" title="Drag over old text to auto-match paper color and type new text">
+                🩹 Replace Text
+              </button>
+              <button type="button" class="ve-tool-btn" data-ve-tool="pdf-edit" id="vePdfEditBtn" title="Click ANY line on PDF or Scanned Letterhead to edit/backspace words directly (keeps Logo & Stamp untouched!)">
+                ✨ Edit Every Line
+              </button>
+              <button type="button" class="ve-tool-btn" data-ve-tool="eraser" title="Paint or drag over any word/line to erase it cleanly into paper color">
+                🧹 Erase / Wipe
+              </button>
+              <button type="button" class="ve-tool-btn" data-ve-tool="crop" title="Drag over any Logo, Stamp, Signature or Header to copy, download as Transparent PNG, or reuse">
+                ✂️ Cut Logo / Asset
+              </button>
+              <button type="button" class="ve-tool-btn" data-ve-tool="text" title="Click anywhere to insert a clean draggable text box">
+                🔤 Text Box
+              </button>
+              <button type="button" class="ve-tool-btn" data-ve-tool="select" title="Select, drag up/down, resize or delete layers">
+                👆 Move / Select
+              </button>
+              <button type="button" class="ve-tool-btn" id="veAddTableBtn" title="Drop a clean editable employee/data table with auto-matched background">
+                📊 + Table
+              </button>
+              <label class="ve-tool-btn file-trigger" title="Overlay a transparent PNG stamp, logo or signature">
+                🖼️ + Stamp
+                <input type="file" id="veStampInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="ve-tool-btn" id="veCopyBgBtn" title="Extract and download or copy the original background / letterhead image separately">
+                📋 Extract BG
+              </button>
+            </div>
+
+            <div class="ve-export-group">
+              <div class="ve-page-nav" id="vePageNav" hidden>
+                <button type="button" class="btn btn-outline btn-sm" id="vePrevPageBtn">◀</button>
+                <span class="mono" id="vePageLabel">Page 1 / 1</span>
+                <button type="button" class="btn btn-outline btn-sm" id="veNextPageBtn">▶</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="veUndoBtn" title="Undo last action (Ctrl+Z)">↶ Undo</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="veChangeFileBtn">Change File</button>
+              <button type="button" class="btn btn-outline btn-sm" id="veExportDocxBtn" title="Export with 100% intact Letterhead Background + Real Editable MS Word Text Boxes!">📝 Word (.docx)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="veExportPngBtn">HD PNG</button>
+              <button type="button" class="btn btn-gold btn-sm" id="veExportPdfBtn">Edited PDF</button>
+            </div>
+          </div>
+
+          <div class="ve-main-grid">
+            <!-- Left Inspector Panel -->
+            <aside class="editor-card ve-inspector" aria-label="Selected Layer Properties">
+              <div class="editor-card-head">
+                <h2 id="veInspTitle">Tool Guide</h2>
+                <span class="autosave-pill mono" id="veLayerCount">0 EDITS</span>
+              </div>
+
+              <!-- Hint & Eraser Settings when nothing selected -->
+              <div id="veEmptyInspector">
+                <div id="veEraserControls" hidden style="margin-bottom:14px;">
+                  <div class="field">
+                    <label for="veEraserSize">Eraser Brush Size: <strong class="mono" id="veEraserSizeVal">22px</strong></label>
+                    <input type="range" id="veEraserSize" min="8" max="70" value="22" style="width:100%; accent-color:var(--cyan);" />
+                  </div>
+                  <p class="field-help">Paint directly over any word, date, or mark to wipe it cleanly into the exact paper color (Undoable with Ctrl+Z!).</p>
+                </div>
+                <p class="field-help" id="veGuideText" style="margin-bottom:12px;">
+                  <strong>🩹 Replace Text Mode:</strong> Drag over any old text to cover &amp; replace it. Use <strong>🧹 Erase / Wipe</strong> to simply remove words, or <strong>✨ Edit PDF Text</strong> to click &amp; backspace text directly on digital PDFs!
+                </p>
+                <div class="sample-color-row">
+                  <span class="mono">DETECTED PAPER COLOR:</span>
+                  <span class="color-chip-preview" id="vePaperColorSwatch"></span>
+                  <strong class="mono" id="vePaperColorHex">#FFFFFF</strong>
+                </div>
+                <p class="field-help" style="margin-top:10px;">
+                  💡 Grab the <strong>⋮⋮ Move</strong> bar on any box to drag up/down, drop onto the red <strong>🗑️ Trash Zone</strong> to delete, or use <strong>Arrow Keys</strong>!
+                </p>
+              </div>
+
+              <!-- Active Layer Inspector -->
+              <div id="veLayerInspector" hidden>
+                <div class="field" id="veTextFieldWrap">
+                  <label for="vePropText">Text Content</label>
+                  <textarea id="vePropText" rows="3" placeholder="Type replacement text..."></textarea>
+                </div>
+
+                <div id="veFontPropsWrap">
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="vePropFont">Font Family (20+ Pro Fonts)</label>
+                      <select id="vePropFont">
+                        <optgroup label="Formal &amp; Legal Serif">
+                          <option value="'Times New Roman', Tinos, Georgia, serif">Times New Roman (Classic)</option>
+                          <option value="Cambria, Georgia, serif">Cambria (MS Word Formal)</option>
+                          <option value="Georgia, serif">Georgia</option>
+                          <option value="Garamond, 'Times New Roman', serif">Garamond</option>
+                          <option value="'Book Antiqua', Palatino, serif">Palatino / Book Antiqua</option>
+                          <option value="Merriweather, Georgia, serif">Merriweather</option>
+                        </optgroup>
+                        <optgroup label="Corporate &amp; Office Sans-Serif">
+                          <option value="Calibri, Carlito, 'Segoe UI', sans-serif">Calibri (MS Word Default)</option>
+                          <option value="Arial, Arimo, Helvetica, sans-serif">Arial / Helvetica</option>
+                          <option value="'Arial Narrow', Arial, sans-serif">Arial Narrow (Compact)</option>
+                          <option value="'Arial Black', Impact, sans-serif">Arial Black (Heavy Header)</option>
+                          <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI (Windows Modern)</option>
+                          <option value="Tahoma, Verdana, sans-serif">Tahoma</option>
+                          <option value="Verdana, Geneva, sans-serif">Verdana (Wide)</option>
+                          <option value="'Trebuchet MS', Helvetica, sans-serif">Trebuchet MS</option>
+                          <option value="Roboto, Arial, sans-serif">Roboto</option>
+                          <option value="'Open Sans', Arial, sans-serif">Open Sans</option>
+                          <option value="Montserrat, Arial, sans-serif">Montserrat (Heading)</option>
+                          <option value="'Plus Jakarta Sans', Calibri, sans-serif">Plus Jakarta Sans</option>
+                        </optgroup>
+                        <optgroup label="Monospace &amp; Technical">
+                          <option value="'Courier New', Courier, monospace">Courier New</option>
+                          <option value="Consolas, 'JetBrains Mono', monospace">Consolas / Monospace</option>
+                        </optgroup>
+                        <optgroup label="Arabic &amp; Urdu">
+                          <option value="'Traditional Arabic', 'Segoe UI', Tahoma, serif">Arabic / Urdu Clean</option>
+                        </optgroup>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="vePropSize">Font Size (px)</label>
+                      <input type="number" id="vePropSize" min="1" max="120" step="0.5" value="15" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="vePropWeight">Font Weight</label>
+                      <select id="vePropWeight">
+                        <option value="300">300 — Light</option>
+                        <option value="400" selected>400 — Regular</option>
+                        <option value="500">500 — Medium</option>
+                        <option value="600">600 — Semi-Bold</option>
+                        <option value="700">700 — Bold</option>
+                        <option value="800">800 — Extra Bold</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="vePropSpacing">Letter Spacing: <strong class="mono" id="veSpacingVal">0px</strong></label>
+                      <input type="range" id="vePropSpacing" min="-1.5" max="6" step="0.1" value="0" style="width:100%; accent-color:var(--cyan); margin-top:6px;" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="vePropColor">Text Color</label>
+                      <div class="color-picker-wrap">
+                        <input type="color" id="vePropColor" value="#111111" />
+                        <span class="mono" id="vePropColorHex">#111111</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="vePropAlign">Alignment</label>
+                      <select id="vePropAlign">
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="style-toggles">
+                    <button type="button" class="fmt-btn" id="veBoldBtn"><b>Bold</b></button>
+                    <button type="button" class="fmt-btn" id="veItalicBtn"><i>Italic</i></button>
+                    <button type="button" class="fmt-btn" id="veStretchModeBtn" title="When ON, dragging Top/Bottom/Left/Right handles stretches the text itself">↔ Stretch Mode</button>
+                  </div>
+
+                  <div class="form-grid-2" id="veStretchSlidersWrap" style="margin-top:10px;">
+                    <div class="field" style="margin-bottom:4px;">
+                      <label for="vePropScaleX">Width Stretch: <strong class="mono" id="veScaleXVal">100%</strong></label>
+                      <input type="range" id="vePropScaleX" min="40" max="260" value="100" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                    <div class="field" style="margin-bottom:4px;">
+                      <label for="vePropScaleY">Height Stretch: <strong class="mono" id="veScaleYVal">100%</strong></label>
+                      <input type="range" id="vePropScaleY" min="40" max="260" value="100" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="veResetStretchBtn" style="padding:3px 8px; font-size:0.72rem;">Reset Stretch (100%)</button>
+                </div>
+
+                <!-- Background Cover Color -->
+                <div class="field" id="veBgPropsWrap" style="margin-top:12px;">
+                  <label class="toggle-row" style="margin-bottom:8px;">
+                    <input type="checkbox" id="vePropUseBg" checked />
+                    <span>Cover background underneath (hides old text)</span>
+                  </label>
+                  <div class="color-picker-wrap" id="veBgColorRow">
+                    <input type="color" id="vePropBgColor" value="#FDFCE8" />
+                    <span class="mono" id="vePropBgHex">#FDFCE8</span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="veAutoMatchBtn" style="margin-left:auto;">Auto Match</button>
+                  </div>
+                </div>
+
+                <!-- Table-specific Row/Col Controls -->
+                <div id="veTablePropsWrap" hidden style="margin-top:12px;">
+                  <div class="preset-label mono">TABLE ROWS, COLUMNS &amp; BORDERS</div>
+                  <div class="table-ctl-grid">
+                    <button type="button" class="btn btn-outline btn-sm" id="veAddRowBtn">+ Add Row</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="veRemRowBtn">- Row</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="veAddColBtn">+ Add Col</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="veRemColBtn">- Col</button>
+                  </div>
+                  <div class="form-grid-2" style="margin-top:10px;">
+                    <div class="field" style="margin-bottom:4px;">
+                      <label for="veTableBorderWidth">Border Thickness</label>
+                      <select id="veTableBorderWidth">
+                        <option value="1" selected>1px — Fine Formal</option>
+                        <option value="1.5">1.5px — Standard</option>
+                        <option value="2">2px — Bold Grid</option>
+                        <option value="0">0px — Borderless</option>
+                      </select>
+                    </div>
+                    <div class="field" style="margin-bottom:4px;">
+                      <label for="veTableBorderColor">Border Color</label>
+                      <div class="color-picker-wrap">
+                        <input type="color" id="veTableBorderColor" value="#111111" />
+                        <span class="mono" id="veTableBorderHex">#111111</span>
+                      </div>
+                    </div>
+                  </div>
+                  <label class="toggle-row" style="margin-top:6px;">
+                    <input type="checkbox" id="veTableHeaderBold" checked />
+                    <span>Bold &amp; Center Top Header Row</span>
+                  </label>
+                  <p class="field-help" style="margin-top:6px;">Click inside any table cell to type, press <strong>Tab</strong> for next cell, or stretch from any of the 8 handles!</p>
+                </div>
+
+                <div class="layer-action-row">
+                  <button type="button" class="btn btn-outline btn-sm" id="veDuplicateBtn">Duplicate</button>
+                  <button type="button" class="btn btn-ghost btn-sm danger-text" id="veDeleteLayerBtn">Delete Layer</button>
+                </div>
+              </div>
+
+              <!-- Page Background Stretch & Fit Panel (Adjust Letterhead Background on Page!) -->
+              <details class="ve-bg-fit-details" id="veBgFitDetails">
+                <summary class="mono">🖼️ PAGE BACKGROUND STRETCH &amp; FIT</summary>
+                <div class="ve-bg-fit-body">
+                  <div class="form-grid-2">
+                    <div class="field" style="margin-bottom:6px;">
+                      <label for="veBgScaleX">BG Width: <strong class="mono" id="veBgScaleXVal">100%</strong></label>
+                      <input type="range" id="veBgScaleX" min="75" max="135" value="100" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                    <div class="field" style="margin-bottom:6px;">
+                      <label for="veBgScaleY">BG Height: <strong class="mono" id="veBgScaleYVal">100%</strong></label>
+                      <input type="range" id="veBgScaleY" min="75" max="135" value="100" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="field" style="margin-bottom:6px;">
+                      <label for="veBgShiftX">Shift Left/Right: <strong class="mono" id="veBgShiftXVal">0%</strong></label>
+                      <input type="range" id="veBgShiftX" min="-15" max="15" step="0.5" value="0" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                    <div class="field" style="margin-bottom:6px;">
+                      <label for="veBgShiftY">Shift Up/Down: <strong class="mono" id="veBgShiftYVal">0%</strong></label>
+                      <input type="range" id="veBgShiftY" min="-15" max="15" step="0.5" value="0" style="width:100%; accent-color:var(--cyan);" />
+                    </div>
+                  </div>
+                  <div class="table-ctl-grid" style="margin-top:6px;">
+                    <button type="button" class="btn btn-outline btn-sm" id="veBgFillBtn">Fill Full Page</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="veBgResetBtn">Reset BG</button>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Active Page Layers List (Quick Select / Reorder / Delete) -->
+              <div class="ve-layers-section" id="veLayersSection" hidden>
+                <div class="preset-label mono" style="margin-top:16px;">ADDED EDITS &amp; LAYERS (CLICK OR DELETE)</div>
+                <div class="ve-layers-list" id="veLayersList"></div>
+              </div>
+            </aside>
+
+            <!-- Right Interactive Document Canvas Stage -->
+            <div class="ve-stage-wrap">
+              <div class="ve-stage-bar">
+                <div class="ve-stage-hint mono" id="veStageHint">
+                  DRAG CORNERS TO ZOOM TEXT · SIDE HANDLES TO RESIZE/STRETCH · ORIGINAL TEMPLATE 100% LOCKED
+                </div>
+                <div class="ve-zoom-controls">
+                  <button type="button" class="btn btn-outline btn-sm" id="veZoomOutBtn" title="Zoom Out Page">🔍 −</button>
+                  <span class="mono" id="veZoomLabel">100%</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="veZoomInBtn" title="Zoom In Page">🔍 +</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="veZoomResetBtn" title="Reset Zoom">Fit</button>
+                </div>
+              </div>
+              <div class="ve-canvas-board" id="veCanvasBoard">
+                <canvas id="veBaseCanvas"></canvas>
+                <canvas id="veEraseCanvas" class="ve-erase-canvas"></canvas>
+                <div class="ve-pdf-text-layer" id="vePdfTextLayer"></div>
+                <div class="ve-overlay-layer" id="veOverlayLayer"></div>
+                <div class="ve-draw-marquee" id="veDrawMarquee" hidden></div>
+              </div>
+              <!-- Drag-to-Delete Drop Zone (Appears automatically while dragging any box!) -->
+              <div class="ve-trash-zone" id="veTrashZone" hidden>
+                🗑️ Drop Box Here to Delete
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 2: FAST DIRECT PDF -> WORD (.DOCX) CONVERTER
+           ================================================================== -->
+      <section class="suite-panel" data-panel="pdf-to-word" hidden>
+        <div class="studio-two-col">
+          <div class="editor-card">
+            <div class="editor-card-head">
+              <h2>Convert PDF → Microsoft Word (.docx)</h2>
+              <span class="autosave-pill mono">DIRECT .DOCX</span>
+            </div>
+
+            <div class="dropzone" id="p2wDropzone" tabindex="0" role="button">
+              <input type="file" id="p2wFileInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" hidden />
+              <div class="dz-icon">📄</div>
+              <h3>Drop Any PDF or Letterhead Image → Editable Word (.docx)</h3>
+              <p>Keeps your <strong>Logo, Arabic Header, Background, Borders &amp; Stamp 100% intact</strong> behind the page — while making every text line editable in MS Word!</p>
+            </div>
+
+            <div class="field" style="margin-top:16px;">
+              <label for="p2wMode">Word (.docx) Conversion Mode</label>
+              <select id="p2wMode">
+                <option value="layered" selected>VIP Layered Editable (.docx) — Full Background/Logo/Stamp Intact + Editable Text On Top!</option>
+                <option value="editable">Clean Reflowable Text Only (.docx) — Headings, Bold, Italic &amp; Paragraphs</option>
+                <option value="layout">Exact Visual Snapshot (.docx) — Print-Exact Non-Text Pages</option>
+              </select>
+            </div>
+            <label class="toggle-row" style="margin-bottom:8px;">
+              <input type="checkbox" id="p2wProtectFrame" checked />
+              <span><strong>Protect Top Logo / Arabic Header &amp; Bottom Stamp / Footer</strong> (Recommended — keeps letterhead crisp &amp; prevents OCR noise!)</span>
+            </label>
+
+            <div id="p2wResultBox" class="p2w-result-box" hidden>
+              <div class="p2w-result-info">
+                <strong id="p2wResultName">document.docx</strong>
+                <span class="mono" id="p2wResultMeta">Ready to download</span>
+              </div>
+              <button type="button" class="btn btn-gold" id="p2wDownloadBtn">Download Word (.docx)</button>
+            </div>
+          </div>
+
+          <div class="editor-card tip-card">
+            <div class="editor-card-head">
+              <h2>Which Mode Should You Pick?</h2>
+              <span class="mono muted-tag">SMART GUIDE</span>
+            </div>
+            <ul class="vip-bullets">
+              <li><strong>Smart Auto (Recommended):</strong> Automatically detects whether your PDF has digital text (CV, Report, Assignment → Clean Editable Word) or is a scanned letterhead (→ Crisp Exact-Layout Word page with zero gibberish!).</li>
+              <li><strong>Editable Text &amp; Styles:</strong> Extracts real Headings, <strong>Bold</strong>, <em>Italic</em>, and paragraphs into a clean `.docx` that opens natively in Microsoft Word, Google Docs &amp; WPS Office.</li>
+              <li><strong>Need to Edit a Scanned Letterhead?</strong> Use our <strong>✏️ Visual Letterhead Editor</strong> tab to replace dates, names &amp; tables while keeping your exact company logo &amp; stamp!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 3: IMAGES -> PDF (100% OFFLINE PURE-JS)
+           ================================================================== -->
+      <section class="suite-panel" data-panel="img-to-pdf" hidden>
+        <div class="img-pdf-grid">
+          <aside class="editor-card">
+            <div class="editor-card-head">
+              <h2>PDF Page Settings</h2>
+              <span class="autosave-pill mono">100% OFFLINE</span>
+            </div>
+
+            <div class="field">
+              <label for="pdfPageSize">Page Size</label>
+              <select id="pdfPageSize">
+                <option value="a4" selected>A4 Standard (210 × 297 mm)</option>
+                <option value="letter">US Letter (8.5 × 11 in)</option>
+                <option value="fit">Fit Page to Image Size (Zero Margins)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pdfOrientation">Orientation</label>
+              <select id="pdfOrientation">
+                <option value="auto" selected>Smart Auto (Matches each photo)</option>
+                <option value="portrait">Portrait (Vertical)</option>
+                <option value="landscape">Landscape (Horizontal)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pdfMargin">Page Margin</label>
+              <select id="pdfMargin">
+                <option value="0">No Margin (Edge-to-Edge)</option>
+                <option value="18">Small Margin</option>
+                <option value="32" selected>Standard Clean Margin</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pdfImgQuality">Image Quality in PDF</label>
+              <select id="pdfImgQuality">
+                <option value="0.92" selected>High Print Quality (92%)</option>
+                <option value="0.80">Balanced Web Quality (80%)</option>
+                <option value="0.65">Compact Small PDF (65%)</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-gold full-btn" id="buildImgPdfBtn" disabled>
+              Create &amp; Download PDF
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm full-btn danger-text" id="clearImgPdfBtn" disabled style="margin-top:8px;">
+              Clear Images
+            </button>
+          </aside>
+
+          <div class="panel-right">
+            <div class="dropzone" id="imgPdfDrop" tabindex="0" role="button">
+              <input type="file" id="imgPdfInput" accept="image/jpeg,image/png,image/webp,image/bmp" multiple hidden />
+              <div class="dz-icon">🖼️</div>
+              <h3>Drop Multiple Images Here or Click to Browse</h3>
+              <p>Reorder pages Up/Down and combine into one crisp multi-page PDF — 100% offline!</p>
+            </div>
+
+            <div class="thumb-grid" id="imgPdfList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 3: PDF -> HD IMAGES (PNG / JPG + .ZIP)
+           ================================================================== -->
+      <section class="suite-panel" data-panel="pdf-to-img" hidden>
+        <div class="img-pdf-grid">
+          <aside class="editor-card">
+            <div class="editor-card-head">
+              <h2>Export Image Settings</h2>
+              <span class="autosave-pill mono">HD RENDER</span>
+            </div>
+
+            <div class="field">
+              <label for="pdfImgFmt">Image Format</label>
+              <select id="pdfImgFmt">
+                <option value="image/png" selected>PNG (.png) — Sharpest Text &amp; Letterheads</option>
+                <option value="image/jpeg">JPG (.jpg) — Smaller File Size</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pdfImgScale">Render Sharpness</label>
+              <select id="pdfImgScale">
+                <option value="1.5">1.5x — Standard Fast</option>
+                <option value="2.2" selected>2.2x — Crisp HD (Recommended)</option>
+                <option value="3.0">3.0x — Ultra Print Resolution</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-gold full-btn" id="downloadAllPdfImgsBtn" disabled>
+              Download All Pages (.ZIP)
+            </button>
+          </aside>
+
+          <div class="panel-right">
+            <div class="dropzone" id="pdfImgDrop" tabindex="0" role="button">
+              <input type="file" id="pdfImgInput" accept="application/pdf,.pdf" hidden />
+              <div class="dz-icon">🎞️</div>
+              <h3>Drop Any PDF to Render Every Page as HD Image</h3>
+              <p>Exact 1:1 visual fidelity — download individually or export all pages as one `.ZIP` file.</p>
+            </div>
+
+            <div class="thumb-grid" id="pdfImgResults"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 4: MERGE MULTIPLE PDFs
+           ================================================================== -->
+      <section class="suite-panel" data-panel="merge-pdf" hidden>
+        <div class="img-pdf-grid">
+          <aside class="editor-card">
+            <div class="editor-card-head">
+              <h2>Merge PDF Queue</h2>
+              <span class="autosave-pill mono">PDF-LIB</span>
+            </div>
+            <p class="field-help" style="margin-bottom:14px;">
+              Add 2 or more PDF files, arrange their order using Up/Down arrows, and combine them into one clean PDF with zero quality loss.
+            </p>
+            <button type="button" class="btn btn-gold full-btn" id="runMergePdfBtn" disabled>
+              Merge &amp; Download PDF
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm full-btn danger-text" id="clearMergePdfBtn" disabled style="margin-top:8px;">
+              Clear PDF List
+            </button>
+          </aside>
+
+          <div class="panel-right">
+            <div class="dropzone" id="mergePdfDrop" tabindex="0" role="button">
+              <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple hidden />
+              <div class="dz-icon">📑</div>
+              <h3>Drop 2 or More PDF Files to Combine</h3>
+              <p>100% browser-side merging — preserves original vector text, logos &amp; sharpness.</p>
+            </div>
+
+            <div class="merge-list" id="mergePdfList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Promo Footer -->
+    <section class="tool-promo-wrap">
+      <div class="container">
+        <div class="tool-promo-card">
+          <div>
+            <span class="section-kicker mono">// MORE FREE TOOLS BY RAJAB ALI</span>
+            <h3>Explore All 4 Free Browser Studios &amp; Custom Business Software</h3>
+            <p>Try my <strong>Target KB Image Compressor</strong>, <strong>VIP QR Profile Studio</strong>, or <strong>Instant Business Invoice Pro</strong> — or reach out for custom ERPs &amp; desktop apps.</p>
+          </div>
+          <div class="promo-actions">
+            <a href="image-compressor.html" class="btn btn-outline">Image Compressor</a>
+            <a href="qr-studio.html" class="btn btn-outline">VIP QR Studio</a>
+            <a href="invoice-tool.html" class="btn btn-gold">Invoice Tool</a>
+            <a href="index.html#contact" class="btn btn-primary">Hire Rajab Ali →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== EXTRACTED LOGO / STAMP / BG ASSET MODAL ==================== -->
+  <div class="modal-backdrop" id="assetModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
+    <div class="modal-panel asset-modal-panel">
+      <button type="button" class="modal-close" id="assetModalClose" aria-label="Close">✕</button>
+      <div class="asset-modal-head">
+        <span class="section-kicker mono">// EXTRACTED HD ASSET (LOGO / STAMP / BACKGROUND)</span>
+        <h3 id="assetModalTitle">Extracted Selection Ready</h3>
+      </div>
+
+      <div class="asset-preview-stage">
+        <canvas id="assetPreviewCanvas"></canvas>
+      </div>
+
+      <label class="toggle-row" style="margin: 12px 0;">
+        <input type="checkbox" id="assetRemoveBgToggle" />
+        <span><strong>Remove Paper Background (Transparent PNG)</strong> — Makes cream/white background transparent so you can place this logo/stamp anywhere!</span>
+      </label>
+
+      <div class="asset-modal-actions">
+        <button type="button" class="btn btn-gold" id="assetDownloadBtn">Download HD PNG</button>
+        <button type="button" class="btn btn-primary" id="assetCopyBtn">Copy Image to Clipboard</button>
+        <button type="button" class="btn btn-outline" id="assetInsertStampBtn">+ Add as Movable Layer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local Pure-JS Engines (100% Offline) -->
+  <script src="js/site-config.js"></script>
+  <script src="js/doc-engines.js"></script>
+
+  <!-- Client-Side PDF Rendering & Merging Engines -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+
+  <script src="js/pdf-studio.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

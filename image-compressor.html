@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Image Compressor &amp; Target KB Studio — by Rajab Ali</title>
+  <meta name="description" content="Compress images to an exact Target KB size (50 KB, 100 KB, 200 KB or custom) 100% offline inside your browser. Batch resize, JPEG/WebP/PNG convert, Before/After slider &amp; ZIP download — zero uploads." />
+  <meta name="theme-color" content="#060B18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/app-icon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/image-compressor.css" />
+</head>
+<body class="tool-page">
+  <!-- ==================== STICKY TOOL NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Back to Rajab Ali Portfolio">
+        <span class="brand-logo brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Rajab Ali</span>
+          <span class="brand-sub">OFFLINE IMAGE STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="offline-status-pill mono" data-offline-badge title="100% client-side — your photos never leave your device">
+          <span class="offline-status-dot"></span>
+          <span data-offline-text>100% Local Engine</span>
+        </span>
+        <a href="pdf-studio.html" class="btn btn-ghost btn-sm nav-desktop-only">PDF Editor</a>
+        <a href="qr-studio.html" class="btn btn-ghost btn-sm nav-desktop-only">QR Studio</a>
+        <a href="invoice-tool.html" class="btn btn-ghost btn-sm nav-desktop-only">Invoice Tool</a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Portfolio</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark and Light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="tool-main">
+    <!-- Top Header & Action Bar -->
+    <section class="tool-toolbar-wrap">
+      <div class="container tool-toolbar">
+        <div>
+          <span class="section-kicker mono">// 100% FREE · ZERO UPLOAD · EXACT TARGET KB · OFFLINE READY</span>
+          <h1 class="tool-heading">Offline Image Compressor &amp; <span class="gradient-text">Target KB Studio</span></h1>
+        </div>
+
+        <div class="toolbar-buttons">
+          <button type="button" class="btn btn-outline btn-sm" id="recompressAllBtn" disabled>Re-Compress All</button>
+          <button type="button" class="btn btn-gold btn-sm" id="downloadAllBtn" disabled>Download All (.ZIP)</button>
+          <button type="button" class="btn btn-ghost btn-sm danger-text" id="clearAllBtn" disabled>Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Left Settings + Right Dropzone & Results -->
+    <div class="container compressor-grid">
+      <!-- ==================== LEFT CONTROLS PANE ==================== -->
+      <aside class="controls-pane" aria-label="Compression Settings">
+        <!-- Card 1: Compression Mode -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>1. Compression Mode</h2>
+            <span class="autosave-pill mono" id="modeBadge">TARGET KB</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Compression mode">
+            <button type="button" class="mode-tab active" data-mode="target" role="tab" aria-selected="true">
+              🎯 Target Size (KB)
+            </button>
+            <button type="button" class="mode-tab" data-mode="quality" role="tab" aria-selected="false">
+              🎚️ Manual Quality
+            </button>
+          </div>
+
+          <!-- Target KB Panel -->
+          <div id="targetModePanel" class="mode-panel">
+            <div class="field">
+              <label for="targetKbInput">Desired Max File Size (KB)</label>
+              <div class="kb-input-wrap">
+                <input type="number" id="targetKbInput" min="10" max="10000" step="5" value="100" />
+                <span class="kb-unit mono">KB</span>
+              </div>
+              <p class="field-help">Smart binary search finds the sharpest quality that stays under your exact KB limit.</p>
+            </div>
+
+            <div class="preset-label mono">POPULAR PORTAL PRESETS</div>
+            <div class="preset-chips" id="kbPresets">
+              <button type="button" class="preset-chip" data-kb="30">30 KB <span>Passport</span></button>
+              <button type="button" class="preset-chip" data-kb="50">50 KB <span>Uni / NTS</span></button>
+              <button type="button" class="preset-chip active" data-kb="100">100 KB <span>HEC / Form</span></button>
+              <button type="button" class="preset-chip" data-kb="200">200 KB <span>CNIC / Doc</span></button>
+              <button type="button" class="preset-chip" data-kb="500">500 KB <span>Web HD</span></button>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="autoScaleToggle" checked />
+              <span>Auto-scale dimensions gently if needed to hit tight KB targets (recommended for 3MB+ camera photos)</span>
+            </label>
+          </div>
+
+          <!-- Manual Quality Panel -->
+          <div id="qualityModePanel" class="mode-panel" hidden>
+            <div class="field">
+              <div class="slider-head">
+                <label for="qualitySlider">Compression Quality</label>
+                <strong class="mono quality-val" id="qualityValue">80%</strong>
+              </div>
+              <input type="range" id="qualitySlider" min="10" max="100" value="80" class="range-slider" />
+              <div class="slider-scale mono">
+                <span>10% (Smallest)</span>
+                <span>75–85% (Sweet Spot)</span>
+                <span>100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Format & Dimensions -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>2. Output Format &amp; Resize</h2>
+            <span class="mono muted-tag">OPTIONAL</span>
+          </div>
+
+          <div class="field">
+            <label for="outputFormat">Output Format</label>
+            <select id="outputFormat">
+              <option value="auto" selected>Smart Auto (Best Size — JPEG / WebP)</option>
+              <option value="image/jpeg">JPEG (.jpg) — Best for Admission &amp; Job Portals</option>
+              <option value="image/webp">WebP (.webp) — Smallest Modern Web Format</option>
+              <option value="image/png">PNG (.png) — Lossless / Transparency</option>
+            </select>
+            <p class="field-help" id="formatHint" hidden>
+              Note: PNG is lossless, so Target KB mode will resize dimensions to reduce file size. For sharpest results at small KB, pick <strong>JPEG</strong> or <strong>Smart Auto</strong>.
+            </p>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="maxWidthInput">Max Width (px)</label>
+              <input type="number" id="maxWidthInput" min="64" max="8000" placeholder="Original" />
+            </div>
+            <div class="field">
+              <label for="maxHeightInput">Max Height (px)</label>
+              <input type="number" id="maxHeightInput" min="64" max="8000" placeholder="Original" />
+            </div>
+          </div>
+
+          <div class="preset-label mono">QUICK RESIZE</div>
+          <div class="dim-chips" id="dimPresets">
+            <button type="button" class="dim-chip active" data-w="" data-h="">Original</button>
+            <button type="button" class="dim-chip" data-w="1920" data-h="1920">1920px</button>
+            <button type="button" class="dim-chip" data-w="1200" data-h="1200">1200px</button>
+            <button type="button" class="dim-chip" data-w="800" data-h="800">800px</button>
+            <button type="button" class="dim-chip" data-w="600" data-h="600">600px</button>
+          </div>
+
+          <button type="button" class="btn btn-primary apply-btn" id="applySettingsBtn" disabled>
+            Apply Settings &amp; Re-Compress
+          </button>
+        </div>
+
+        <!-- Card 3: Engineering Privacy Note -->
+        <div class="editor-card info-card">
+          <div class="info-card-title mono">🔒 HOW OFFLINE MODE WORKS</div>
+          <ul class="info-list">
+            <li><strong>Zero Uploads:</strong> Compression runs 100% locally via your browser's HTML5 Canvas engine.</li>
+            <li><strong>True Offline PWA:</strong> Once visited online, our Service Worker caches this studio so it opens &amp; works even with Wi-Fi turned off.</li>
+            <li><strong>Paste Ready:</strong> Press <kbd>Ctrl</kbd> + <kbd>V</kbd> anywhere on this page to compress a screenshot instantly!</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ==================== RIGHT DROPZONE & RESULTS PANE ==================== -->
+      <section class="results-pane" aria-label="Image Upload and Results">
+        <!-- Drag & Drop Zone -->
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Click or drag and drop images here">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif" multiple hidden />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <h2 class="dropzone-title">Drop Images Here or Click to Browse</h2>
+          <p class="dropzone-sub">
+            Supports <strong>JPG, PNG, WebP, BMP</strong> · Batch multiple photos at once · Or paste with <kbd>Ctrl+V</kbd>
+          </p>
+          <div class="dropzone-badges mono">
+            <span>✓ Target 50 / 100 / 200 KB</span>
+            <span>✓ Batch .ZIP Export</span>
+            <span>✓ 100% Private Browser Engine</span>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Strip -->
+        <div class="stats-bar" id="statsBar" hidden>
+          <div class="stat-box">
+            <span class="stat-label mono">IMAGES</span>
+            <strong class="stat-val" id="statCount">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label mono">ORIGINAL TOTAL</span>
+            <strong class="stat-val" id="statOrig">0 KB</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label mono">COMPRESSED TOTAL</span>
+            <strong class="stat-val emerald-text" id="statComp">0 KB</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label mono">TOTAL SAVED</span>
+            <strong class="stat-val gold-text" id="statSaved">0%</strong>
+          </div>
+        </div>
+
+        <!-- Empty State / Results Grid -->
+        <div class="results-list" id="resultsList"></div>
+      </section>
+    </div>
+
+    <!-- Conversion Promo Footer -->
+    <section class="tool-promo-wrap">
+      <div class="container">
+        <div class="tool-promo-card">
+          <div>
+            <span class="section-kicker mono">// MORE FREE TOOLS &amp; CUSTOM SOFTWARE</span>
+            <h3>Need Free Business Invoices or Custom Software for Your Company?</h3>
+            <p>Try my <strong>Instant Business Invoice Pro</strong> tool or reach out for custom Web ERPs, PostgreSQL systems, and Windows Desktop apps.</p>
+          </div>
+          <div class="promo-actions">
+            <a href="invoice-tool.html" class="btn btn-gold">Open Invoice Tool</a>
+            <a href="index.html#contact" class="btn btn-primary">Contact Rajab Ali →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BEFORE / AFTER COMPARE MODAL ==================== -->
+  <div class="modal-backdrop" id="compareModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-panel compare-modal-panel">
+      <button type="button" class="modal-close" id="compareCloseBtn" aria-label="Close comparison">✕</button>
+      <div class="compare-head">
+        <div>
+          <span class="section-kicker mono">// INTERACTIVE QUALITY CHECK</span>
+          <h3 id="compareTitle">Before vs After Comparison</h3>
+        </div>
+        <div class="compare-meta mono" id="compareMeta"></div>
+      </div>
+
+      <div class="compare-stage" id="compareStage">
+        <img id="compareAfterImg" class="compare-img" alt="Compressed image preview" />
+        <div class="compare-before-clip" id="compareBeforeClip">
+          <img id="compareBeforeImg" class="compare-img" alt="Original image preview" />
+        </div>
+        <div class="compare-divider" id="compareDivider">
+          <span class="compare-handle">◀ ▶</span>
+        </div>
+        <span class="compare-tag tag-left mono" id="compareBeforeLabel">ORIGINAL</span>
+        <span class="compare-tag tag-right mono" id="compareAfterLabel">COMPRESSED</span>
+        <input type="range" id="compareSlider" class="compare-range" min="0" max="100" value="50" aria-label="Slide to compare original and compressed image" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/image-compressor.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

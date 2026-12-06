@@ -1,0 +1,24 @@
+{
+  "name": "Rajab Ali — Software Engineer & Free Offline Tools",
+  "short_name": "Rajab Tools",
+  "description": "Portfolio of Rajab Ali + 100% Free Offline Invoice Generator, Target KB Image Compressor & Smart QR Code Studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#060b18",
+  "icons": [
+    {
+      "src": "images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/rajab-profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

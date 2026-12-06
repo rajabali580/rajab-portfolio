@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Smart QR Code Studio (WhatsApp, Business Profile, Wi-Fi &amp; Logo) — by Rajab Ali</title>
+  <meta name="description" content="Create VIP branded QR profile cards like WhatsApp &amp; JazzCash — fluid connected QR modules, custom squircle eyes, built-in center brand logos, HD PNG &amp; Vector SVG export. 100% free &amp; offline." />
+  <meta name="theme-color" content="#060B18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/app-icon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/qr-studio.css" />
+</head>
+<body class="tool-page">
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Back to Rajab Ali Portfolio">
+        <span class="brand-logo brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Rajab Ali</span>
+          <span class="brand-sub">VIP QR STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="offline-status-pill mono" data-offline-badge title="100% client-side QR engine — works offline">
+          <span class="offline-status-dot"></span>
+          <span data-offline-text>100% Local Engine</span>
+        </span>
+        <a href="pdf-studio.html" class="btn btn-ghost btn-sm nav-desktop-only">PDF Editor</a>
+        <a href="image-compressor.html" class="btn btn-ghost btn-sm nav-desktop-only">Image Compressor</a>
+        <a href="invoice-tool.html" class="btn btn-ghost btn-sm nav-desktop-only">Invoice Tool</a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Portfolio</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark and Light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="tool-main">
+    <section class="tool-toolbar-wrap">
+      <div class="container tool-toolbar">
+        <div>
+          <span class="section-kicker mono">// VIP BRANDED QR CARDS · FLUID MODULES · CENTER LOGO · OFFLINE PWA</span>
+          <h1 class="tool-heading">VIP Smart <span class="gradient-text">QR Profile Studio</span></h1>
+        </div>
+
+        <div class="toolbar-buttons">
+          <button type="button" class="btn btn-ghost btn-sm" id="copyPngBtn">Copy Image</button>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadSvgBtn">Download SVG</button>
+          <button type="button" class="btn btn-gold btn-sm" id="downloadPngBtn">Download HD PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container qr-grid">
+      <!-- ==================== LEFT BUILDER CONTROLS ==================== -->
+      <aside class="qr-controls" aria-label="QR Code Builder Controls">
+        <!-- 1. QR Type & Content -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>1. QR Type &amp; Content</h2>
+            <span class="autosave-pill mono">INSTANT LIVE</span>
+          </div>
+
+          <div class="qr-type-tabs" role="tablist" aria-label="QR Code Type">
+            <button type="button" class="qr-type-tab active" data-qr-type="whatsapp" role="tab" aria-selected="true">💬 WhatsApp</button>
+            <button type="button" class="qr-type-tab" data-qr-type="url" role="tab" aria-selected="false">🌐 Link</button>
+            <button type="button" class="qr-type-tab" data-qr-type="wifi" role="tab" aria-selected="false">📶 Wi-Fi</button>
+            <button type="button" class="qr-type-tab" data-qr-type="vcard" role="tab" aria-selected="false">👤 Contact</button>
+            <button type="button" class="qr-type-tab" data-qr-type="text" role="tab" aria-selected="false">💳 Pay / Text</button>
+          </div>
+
+          <!-- WhatsApp Panel (Default VIP) -->
+          <div class="qr-panel" data-panel="whatsapp">
+            <div class="field">
+              <label for="waNumber">WhatsApp Number (with country code)</label>
+              <input type="tel" id="waNumber" value="923336021081" placeholder="e.g. 923336021081" />
+            </div>
+            <div class="field">
+              <label for="waMessage">Pre-filled Greeting Message (Optional)</label>
+              <textarea id="waMessage" rows="2" placeholder="Assalam-o-Alaikum! I scanned your QR code..."></textarea>
+            </div>
+          </div>
+
+          <!-- URL Panel -->
+          <div class="qr-panel" data-panel="url" hidden>
+            <div class="field">
+              <label for="urlInput">Website, Portfolio, Shop or Payment Link</label>
+              <input type="url" id="urlInput" value="https://github.com/rajabali580" placeholder="https://yourwebsite.com" />
+            </div>
+          </div>
+
+          <!-- Wi-Fi Panel -->
+          <div class="qr-panel" data-panel="wifi" hidden>
+            <div class="field">
+              <label for="wifiSsid">Wi-Fi Network Name (SSID)</label>
+              <input type="text" id="wifiSsid" value="VIP_Guest_5G" placeholder="e.g. Office_5G_Guest" />
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="wifiPass">Password</label>
+                <input type="text" id="wifiPass" value="Welcome2026" placeholder="Wi-Fi password" />
+              </div>
+              <div class="field">
+                <label for="wifiSec">Security</label>
+                <select id="wifiSec">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">Open (No Password)</option>
+                </select>
+              </div>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="wifiHidden" />
+              <span>Hidden Wi-Fi Network</span>
+            </label>
+          </div>
+
+          <!-- vCard Panel -->
+          <div class="qr-panel" data-panel="vcard" hidden>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="vcName">Full Name</label>
+                <input type="text" id="vcName" value="Rajab Ali" placeholder="Full Name" />
+              </div>
+              <div class="field">
+                <label for="vcPhone">Phone / WhatsApp</label>
+                <input type="tel" id="vcPhone" value="+92 333 6021081" placeholder="+92 300 0000000" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="vcEmail">Email</label>
+                <input type="email" id="vcEmail" value="rehankhan14082005@gmail.com" placeholder="you@email.com" />
+              </div>
+              <div class="field">
+                <label for="vcOrg">Company / Title</label>
+                <input type="text" id="vcOrg" value="Full-Stack Software Engineer" placeholder="Shop / Company" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="vcWeb">Website / GitHub</label>
+              <input type="url" id="vcWeb" value="https://github.com/rajabali580" placeholder="https://..." />
+            </div>
+          </div>
+
+          <!-- Payment / Text Panel -->
+          <div class="qr-panel" data-panel="text" hidden>
+            <div class="field">
+              <label for="textInput">JazzCash / Raast IBAN / Bank Account / Any Text</label>
+              <textarea id="textInput" rows="3" placeholder="e.g. JazzCash: 0333-6021081 | Account Title: Rajab Ali">JazzCash / EasyPaisa: +92 333 6021081 · Account Title: Rajab Ali</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. VIP Profile Card Identity -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>2. VIP Card Style &amp; Profile Header</h2>
+            <span class="mono muted-tag">BRANDED CARD</span>
+          </div>
+
+          <div class="card-style-grid" id="cardStyleRow">
+            <button type="button" class="style-pill active" data-card-style="profile">
+              <strong>VIP Profile</strong>
+              <span>WhatsApp Style</span>
+            </button>
+            <button type="button" class="style-pill" data-card-style="merchant">
+              <strong>Merchant Stand</strong>
+              <span>JazzCash Style</span>
+            </button>
+            <button type="button" class="style-pill" data-card-style="minimal">
+              <strong>Clean QR Only</strong>
+              <span>No Outer Card</span>
+            </button>
+          </div>
+
+          <div class="form-grid-2" id="cardIdentityFields">
+            <div class="field">
+              <label for="cardTitleInput">Display / Shop Name</label>
+              <input type="text" id="cardTitleInput" value="Rajab Ali" maxlength="32" placeholder="Your Name or Shop Name" />
+            </div>
+            <div class="field">
+              <label for="cardSubInput">Subtitle / Handle / Number</label>
+              <input type="text" id="cardSubInput" value="WhatsApp Business · +92 333 6021081" maxlength="44" placeholder="Role, number or tagline" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="captionInput">Bottom Scan Call-to-Action</label>
+            <input type="text" id="captionInput" value="SCAN TO CHAT ON WHATSAPP" maxlength="40" placeholder="e.g. SCAN TO PAY / CONNECT" />
+          </div>
+        </div>
+
+        <!-- 3. Brand Theme, Fluid Pattern & Center Logo -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>3. Brand Theme, Fluid Pattern &amp; Center Logo</h2>
+            <span class="mono muted-tag">HIGH CONTRAST</span>
+          </div>
+
+          <div class="preset-label mono">1-CLICK VIP BRAND THEMES</div>
+          <div class="brand-themes" id="brandThemes">
+            <button type="button" class="theme-chip active" data-theme-id="whatsapp" data-fg1="#075E54" data-fg2="#16A34A" data-eye="#075E54" data-accent="#16A34A">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #075E54, #25D366);"></span>
+              WhatsApp Pro
+            </button>
+            <button type="button" class="theme-chip" data-theme-id="jazzcash" data-fg1="#991B1B" data-fg2="#DC2626" data-eye="#7F1D1D" data-accent="#D97706">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #991B1B, #F59E0B);"></span>
+              Merchant Red
+            </button>
+            <button type="button" class="theme-chip" data-theme-id="cyber" data-fg1="#0B1936" data-fg2="#0284C7" data-eye="#0B1936" data-accent="#0EA5E9">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #0B1936, #0EA5E9);"></span>
+              Cyber Navy
+            </button>
+            <button type="button" class="theme-chip" data-theme-id="indigo" data-fg1="#1E1B4B" data-fg2="#4F46E5" data-eye="#312E81" data-accent="#6366F1">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #1E1B4B, #6366F1);"></span>
+              Royal Indigo
+            </button>
+            <button type="button" class="theme-chip" data-theme-id="gold" data-fg1="#111827" data-fg2="#92400E" data-eye="#111827" data-accent="#D97706">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #111827, #D97706);"></span>
+              Obsidian Gold
+            </button>
+            <button type="button" class="theme-chip" data-theme-id="classic" data-fg1="#09090B" data-fg2="#09090B" data-eye="#09090B" data-accent="#18181B">
+              <span class="swatch-dot" style="background: #09090B;"></span>
+              Jet Black
+            </button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fgColor">QR Primary Color</label>
+              <div class="color-picker-wrap">
+                <input type="color" id="fgColor" value="#075E54" />
+                <span class="mono" id="fgHex">#075E54</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fgColor2">Gradient / Secondary</label>
+              <div class="color-picker-wrap">
+                <input type="color" id="fgColor2" value="#16A34A" />
+                <span class="mono" id="fg2Hex">#16A34A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="dotStyle">QR Module Pattern</label>
+              <select id="dotStyle">
+                <option value="fluid" selected>VIP Fluid Connected (WhatsApp / Pro)</option>
+                <option value="solid">Ultra-Dense Classic Solid</option>
+                <option value="pills">Connected Soft Pills</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exportSize">Export Resolution</label>
+              <select id="exportSize">
+                <option value="1080" selected>1080px HD (Social &amp; Share)</option>
+                <option value="1600">1600px Ultra HD</option>
+                <option value="2200">2200px Print Standee</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preset-label mono">CENTER LOGO BADGE</div>
+          <div class="logo-mode-row" id="logoModeRow">
+            <button type="button" class="dim-chip active" data-logo-mode="auto">✨ Auto Brand Icon</button>
+            <button type="button" class="dim-chip" data-logo-mode="profile">👤 My Photo</button>
+            <label class="dim-chip file-trigger" id="uploadLogoChip">
+              📁 Upload Logo
+              <input type="file" id="logoFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="dim-chip" data-logo-mode="none">✕ None</button>
+          </div>
+          <p class="field-help">Center badge cleanly clears QR modules behind it with High Error Correction (30%) — crisp luxury finish &amp; instant camera scan.</p>
+        </div>
+      </aside>
+
+      <!-- ==================== RIGHT LIVE VIP QR PREVIEW ==================== -->
+      <section class="qr-preview-pane" aria-label="Live VIP QR Preview">
+        <div class="preview-card">
+          <div class="preview-head">
+            <div>
+              <span class="section-kicker mono">// LIVE VIP BRANDED QR CARD</span>
+              <h2>Scan Directly Off Screen With Your Phone!</h2>
+            </div>
+            <span class="meta-pill mono" id="qrMetaPill">V4 · ECC H · FLUID</span>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="qrCanvas" width="900" height="1140" aria-label="Generated VIP QR Code Card"></canvas>
+            <div class="qr-error-box" id="qrErrorBox" hidden></div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-gold btn-lg" id="mainDownloadPngBtn">Download HD PNG</button>
+            <button type="button" class="btn btn-outline btn-lg" id="mainDownloadSvgBtn">Download Vector SVG</button>
+          </div>
+
+          <div class="payload-box">
+            <div class="payload-head mono">
+              <span>ENCODED QR DATA</span>
+              <span id="payloadBytes">0 bytes</span>
+            </div>
+            <code id="payloadPreview" class="mono"></code>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Promo Footer -->
+    <section class="tool-promo-wrap">
+      <div class="container">
+        <div class="tool-promo-card">
+          <div>
+            <span class="section-kicker mono">// EXPLORE MY OTHER FREE OFFLINE TOOLS</span>
+            <h3>Need Free A4 Invoices or Exact Target-KB Image Compression?</h3>
+            <p>All tools run 100% inside your browser with zero signup, zero watermarks, and full offline PWA support.</p>
+          </div>
+          <div class="promo-actions">
+            <a href="image-compressor.html" class="btn btn-outline">Image Compressor</a>
+            <a href="invoice-tool.html" class="btn btn-gold">Invoice Tool</a>
+            <a href="index.html#contact" class="btn btn-primary">Hire Rajab Ali →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/qr-engine.js"></script>
+  <script src="js/qr-studio.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

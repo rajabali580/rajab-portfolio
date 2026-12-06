@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajab Ali — Full-Stack Software Engineer &amp; Product Builder | Web ERPs, Desktop Apps &amp; Free Offline Tools</title>
+  <meta name="description" content="Rajab Ali — Full-Stack Software Engineer &amp; Product Builder (BS Computer Engineering). Production PostgreSQL Web ERPs, C# .NET 10 Desktop Apps, and 100% Free Offline Tools (Invoice Generator, Target KB Image Compressor, Smart QR Studio)." />
+  <meta name="keywords" content="Rajab Ali, Full-Stack Software Engineer, Product Builder, WorkForce Pro ERP, PostgreSQL, C# .NET 10, Free Invoice Generator, Offline Image Compressor Target KB, Smart QR Code Studio, Pakistan Software Engineer" />
+  <meta name="author" content="Rajab Ali" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rajab Ali — Full-Stack Software Engineer &amp; Free Offline Tools" />
+  <meta property="og:description" content="Production PostgreSQL Web ERPs, C# .NET 10 Desktop Software, and 100% Free Offline Browser Tools — Invoice Generator, Target KB Image Compressor &amp; Smart QR Studio." />
+  <meta property="og:image" content="images/rajab-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rajab Ali — Full-Stack Software Engineer &amp; Product Builder" />
+  <meta name="twitter:description" content="Explore production Web ERPs, .NET 10 desktop apps, and free offline-capable tools." />
+  <meta name="theme-color" content="#060B18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/app-icon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rajab Ali",
+      "jobTitle": "Full-Stack Software Engineer & Product Builder",
+      "description": "BS Computer Engineering student building production PostgreSQL Web ERPs, C# .NET 10 desktop applications, and free offline-first web tools.",
+      "sameAs": [
+        "https://github.com/rajabali580",
+        "https://www.linkedin.com/in/rajab-ali-47b96039a"
+      ]
+    }
+  </script>
+
+  <!-- Modern Typography (gracefully falls back to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Top Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY VIP NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Rajab Ali Home">
+        <span class="brand-logo brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Rajab Ali</span>
+          <span class="brand-sub">Full-Stack ENGINEER</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#products" class="nav-link">Software</a>
+        <a href="#tools" class="nav-link">Free Tools</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark and Light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-links">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#products" class="mobile-link">Software &amp; Products</a>
+        <a href="#tools" class="mobile-link">Free Tools</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#about" class="mobile-link">About &amp; Stack</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <div class="mobile-drawer-ctas">
+          <a href="pdf-studio.html" class="btn btn-outline">Letterhead &amp; PDF Studio</a>
+          <a href="invoice-tool.html" class="btn btn-outline">Free Invoice Tool</a>
+          <a href="image-compressor.html" class="btn btn-outline">Offline Image Compressor</a>
+          <a href="qr-studio.html" class="btn btn-outline">VIP QR Profile Studio</a>
+          <a href="#contact" class="btn btn-primary">Hire Me / Book Project</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 3D INTERACTIVE HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <!-- Real-Time 60FPS 3D Geometric Network Canvas -->
+      <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="status-dot"></span>
+            <span data-brand="availabilityText">Available for Freelance &amp; Custom Software Projects</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="gradient-text" data-brand="name">Rajab Ali</span>
+            <span class="hero-role" data-brand="role">Full-Stack Software Engineer &amp; Product Builder</span>
+          </h1>
+
+          <p class="hero-desc reveal" data-brand="tagline">
+            BS Computer Engineering student building production B2B Web ERPs, Windows Desktop Utilities, and AI Automations — engineered to solve real business problems.
+          </p>
+
+          <div class="hero-ctas reveal">
+            <a href="#products" class="btn btn-primary btn-lg">
+              <span>Explore My Software</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="invoice-tool.html" class="btn btn-gold btn-lg">
+              <span>Free Invoice Tool</span>
+              <span class="pill-mini">LIVE</span>
+            </a>
+            <a href="#contact" class="btn btn-outline btn-lg">Book a Project</a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <div class="meta-chip">
+              <span class="meta-icon">🎓</span>
+              <span data-brand="degree">BS Computer Engineering (3rd Semester)</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-icon">🌍</span>
+              <span data-brand="location">Pakistan · Serving Global &amp; Gulf Clients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Stage -->
+        <div class="hero-stage reveal">
+          <div class="stage-card" data-tilt-card data-tilt-max="7">
+            <div class="stage-topbar">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="stage-label mono">RAJAB.OS // INTERACTIVE 3D CORE</span>
+              <span class="stage-hint">Drag Cube ↻</span>
+            </div>
+
+            <!-- Interactive Draggable 3D Glass Tech Cube -->
+            <div class="cube-arena" id="cubeArena" title="Click and drag to rotate 3D cube">
+              <div class="cube-glow" aria-hidden="true"></div>
+              <div class="cube-3d" id="techCube">
+                <div class="cube-face face-front">
+                  <span class="face-kicker mono">BACKEND ERP</span>
+                  <strong class="face-title">Node.js</strong>
+                  <span class="face-sub">Express · Prisma · APIs</span>
+                </div>
+                <div class="cube-face face-back">
+                  <span class="face-kicker mono">DATABASE</span>
+                  <strong class="face-title">PostgreSQL</strong>
+                  <span class="face-sub">26+ Production Models</span>
+                </div>
+                <div class="cube-face face-right">
+                  <span class="face-kicker mono">DESKTOP VIP</span>
+                  <strong class="face-title">C# / WPF</strong>
+                  <span class="face-sub">.NET 10 Windows Apps</span>
+                </div>
+                <div class="cube-face face-left">
+                  <span class="face-kicker mono">AUTOMATION</span>
+                  <strong class="face-title">AI Systems</strong>
+                  <span class="face-sub">Bots · Workflows · SaaS</span>
+                </div>
+                <div class="cube-face face-top">
+                  <span class="face-kicker mono">SHIPPED</span>
+                  <strong class="face-title">WorkForce</strong>
+                  <span class="face-sub">Payroll &amp; Ledger ERP</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <span class="face-kicker mono">FREE TOOLS</span>
+                  <strong class="face-title">Offline PWAs</strong>
+                  <span class="face-sub">Invoice · Image · QR</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Showcase Switcher -->
+            <div class="stage-switcher">
+              <div class="switcher-tabs" role="tablist" aria-label="Quick product preview">
+                <button type="button" class="switcher-tab active" data-stage-tab="workforce" role="tab" aria-selected="true">WorkForce Pro</button>
+                <button type="button" class="switcher-tab" data-stage-tab="tempcleaner" role="tab" aria-selected="false">TempCleaner VIP</button>
+                <button type="button" class="switcher-tab" data-stage-tab="invoice" role="tab" aria-selected="false">Invoice Free</button>
+              </div>
+              <div class="switcher-body" id="stagePreviewBody">
+                <div class="switcher-row">
+                  <div>
+                    <div class="switcher-title" id="stageTitle">WorkForce Pro ERP</div>
+                    <div class="switcher-sub" id="stageSub">Attendance, Payroll, Visa Loans &amp; Cash/Bank Ledger</div>
+                  </div>
+                  <span class="badge-emerald mono" id="stageMetric">26 DB Models</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#products" class="scroll-cue" aria-label="Scroll to software showcase">
+        <span>Scroll to Explore</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ==================== METRICS CREDIBILITY STRIP ==================== -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <div class="metric-value"><span class="counter" data-target="7">0</span>+</div>
+          <div class="metric-label">Live Software &amp; Tools Shipped</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value"><span class="counter" data-target="26">0</span>+</div>
+          <div class="metric-label">Enterprise ERP DB Models Built</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value">100%</div>
+          <div class="metric-label">Full-Stack Web + Desktop + AI</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value">24/7</div>
+          <div class="metric-label">Free Online Business Utility Access</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLAGSHIP SOFTWARE & PRODUCTS ==================== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker mono">// SOFTWARE &amp; DIGITAL PRODUCTS</span>
+            <h2 class="section-title">Real Products Built for <span class="gradient-text">Real Results</span></h2>
+            <p class="section-subtitle">
+              From enterprise payroll &amp; accounting ERPs to high-speed Windows utilities and free online business tools.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter software by category">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="erp">Web ERP / SaaS</button>
+            <button type="button" class="filter-btn" data-filter="desktop">Windows Desktop</button>
+            <button type="button" class="filter-btn" data-filter="free">Free Web Tools</button>
+            <button type="button" class="filter-btn" data-filter="upcoming">Upcoming</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- CARD 1: WORKFORCE PRO -->
+          <article class="product-card featured-card reveal" data-category="erp" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <!-- Live-Styled Mini ERP Preview -->
+            <div class="product-visual visual-erp">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span class="mini-title mono">WorkForce Pro · Live Ledger &amp; Payroll</span>
+                  <span class="mini-pill emerald">RECONCILED</span>
+                </div>
+                <div class="mini-kpis">
+                  <div class="mini-kpi">
+                    <span>Bank Ledger</span>
+                    <strong>AED 148,920</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Petty Cash</span>
+                    <strong>AED 14,350</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Active Staff</span>
+                    <strong>48 / 50</strong>
+                  </div>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span>Payroll Engine</span><div class="bar-track"><div class="bar-fill cyan" style="width: 92%"></div></div></div>
+                  <div class="mini-bar-row"><span>Visa &amp; ID Alerts</span><div class="bar-track"><div class="bar-fill gold" style="width: 78%"></div></div></div>
+                  <div class="mini-bar-row"><span>Site Attendance</span><div class="bar-track"><div class="bar-fill emerald" style="width: 96%"></div></div></div>
+                </div>
+              </div>
+              <span class="card-badge badge-gold">FLAGSHIP B2B ERP</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">WorkForce Pro</h3>
+                <span class="product-cat mono">Web ERP / SaaS</span>
+              </div>
+              <p class="product-desc">
+                Complete Workforce, Daily Site Attendance, Automated Payroll, Hybrid Visa Loans, Passport/Emirates ID Expiry Alerts &amp; Live Reconciled Cash/Bank Ledger built for UAE, Gulf &amp; SME companies.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>26-model PostgreSQL + Prisma architecture with JWT HttpOnly RBAC</li>
+                <li>Zero hardcoded balances — real-time Cash &amp; Bank reconciliation</li>
+                <li>Branded PDF payslips, ExcelJS reports &amp; 1-click full `.zip` backups</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>PDFKit</span><span>ExcelJS</span>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary" data-open-modal="workforce">Explore Details</button>
+                <a href="#contact" class="btn btn-outline" data-prefill-service="Custom Business Web App / ERP" data-prefill-note="Hi Rajab, I would like a live demo / custom setup quote for WorkForce Pro ERP.">Request Live Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: TEMP CLEANER PRO VIP -->
+          <article class="product-card reveal" data-category="desktop" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <!-- Live-Styled Mini WPF Desktop Preview (Inspired by TempCleaner VIP) -->
+            <div class="product-visual visual-desktop">
+              <div class="mini-window wpf-mock">
+                <div class="wpf-neon-line"></div>
+                <div class="wpf-shell">
+                  <div class="wpf-side">
+                    <div class="wpf-logo">⚡ VIP v2.5</div>
+                    <div class="wpf-nav active">Dashboard</div>
+                    <div class="wpf-nav">Temp Clean</div>
+                    <div class="wpf-nav">Large Files</div>
+                    <div class="wpf-stat">
+                      <span>SPACE FREED</span>
+                      <strong>18.4 GB</strong>
+                    </div>
+                  </div>
+                  <div class="wpf-main">
+                    <div class="wpf-head">
+                      <span>Quick Clean Suite</span>
+                      <span class="mini-pill emerald">ADMIN</span>
+                    </div>
+                    <div class="wpf-ring-wrap">
+                      <div class="wpf-ring"><strong>96%</strong><span>HEALTH</span></div>
+                      <div class="wpf-telemetry">
+                        <div>RAM Telemetry <b>Live 4s</b></div>
+                        <div>Drive Scan <b>Ready</b></div>
+                        <div>Installer <b>.NET 10</b></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="card-badge badge-cyan">WINDOWS DESKTOP VIP</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">Temp Cleaner Pro VIP v2.5</h3>
+                <span class="product-cat mono">C# · WPF · .NET 10</span>
+              </div>
+              <p class="product-desc">
+                Native high-speed Windows junk &amp; cache cleaner with Custom Folder Targeting, Large File Finder, Live RAM/Drive Telemetry, Admin Mode, and standalone Windows installer.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>1-click Default Temp cleaner + custom repeatable folder cleanup rules</li>
+                <li>Instant Large File Finder + live memory &amp; drive health telemetry</li>
+                <li>Premium dark WPF glass UI with lifetime space-freed statistics</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>C#</span><span>WPF</span><span>.NET 10</span><span>Windows Installer</span>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary" data-open-modal="tempcleaner">View Features</button>
+                <a href="#contact" class="btn btn-outline" data-product-link="tempCleanerDownload" data-prefill-service="Windows Desktop App / Utility" data-prefill-note="Hi Rajab, I want to download / get Temp Cleaner Pro VIP v2.5.">Get VIP Installer</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: SMART COMPLAINT MANAGEMENT SYSTEM -->
+          <article class="product-card reveal" data-category="desktop" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <div class="product-visual visual-complaint">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span class="mini-title mono">SmartComplaintSystem · PostgreSQL 18</span>
+                  <span class="mini-pill emerald">9 TABLES</span>
+                </div>
+                <div class="mini-kpis">
+                  <div class="mini-kpi">
+                    <span>RBAC Roles</span>
+                    <strong>3 Portals</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Database</span>
+                    <strong>PostgreSQL</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Security</span>
+                    <strong>SHA-256</strong>
+                  </div>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span>SLA Tracking</span><div class="bar-track"><div class="bar-fill cyan" style="width: 94%"></div></div></div>
+                  <div class="mini-bar-row"><span>Audit Trail</span><div class="bar-track"><div class="bar-fill emerald" style="width: 100%"></div></div></div>
+                  <div class="mini-bar-row"><span>PDF Reports</span><div class="bar-track"><div class="bar-fill gold" style="width: 88%"></div></div></div>
+                </div>
+              </div>
+              <span class="card-badge badge-cyan">POSTGRESQL · .NET 10</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">Smart Complaint System</h3>
+                <span class="product-cat mono">C# · WinForms · PostgreSQL</span>
+              </div>
+              <p class="product-desc">
+                Enterprise campus &amp; organization complaint ticketing platform built on C# .NET 10 and PostgreSQL 18 with 3-role RBAC, SLA escalation, salted SHA-256 auth, PDF reports, and live audit logs.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>9 normalized PostgreSQL tables via Npgsql with foreign keys &amp; cascade integrity</li>
+                <li>Admin, Staff &amp; Student portals with approval queue &amp; smart auto-categorization</li>
+                <li>1-click JSON database backup, PDF reports &amp; end-to-end automated self-test</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>C#</span><span>.NET 10</span><span>PostgreSQL 18</span><span>Npgsql</span><span>SHA-256</span><span>PDF Export</span>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary" data-open-modal="smartcomplaint">Explore Architecture</button>
+                <a href="#contact" class="btn btn-outline" data-prefill-service="Windows Desktop App / Utility" data-prefill-note="Hi Rajab, I would like a walkthrough / demo of your Smart Complaint Management System (C# + PostgreSQL).">Request Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: FREE INSTANT BUSINESS INVOICE GENERATOR -->
+          <article class="product-card reveal" data-category="free" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <!-- Live-Styled Mini A4 Invoice Preview -->
+            <div class="product-visual visual-invoice">
+              <div class="mini-paper">
+                <div class="mini-paper-bar"></div>
+                <div class="mini-paper-head">
+                  <div>
+                    <strong>INVOICE</strong>
+                    <span class="mono">#INV-2026-042</span>
+                  </div>
+                  <span class="paper-paid">PAID</span>
+                </div>
+                <div class="mini-paper-lines">
+                  <div><span>Custom ERP Setup</span><b>PKR 150,000</b></div>
+                  <div><span>Cloud Hosting Config</span><b>PKR 25,000</b></div>
+                  <div class="total"><span>TOTAL DUE</span><b>PKR 175,000</b></div>
+                </div>
+              </div>
+              <span class="card-badge badge-emerald">100% FREE LIVE TOOL</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">Instant Business Invoice Pro</h3>
+                <span class="product-cat mono">Free Browser Web App</span>
+              </div>
+              <p class="product-desc">
+                Create crisp, print-ready A4 PDF invoices in 30 seconds — zero signup, 100% private in your browser. Supports PKR, AED, USD, GBP, EUR, company logo upload, tax/discounts &amp; WhatsApp summary.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>Live real-time A4 preview with 6 custom brand accent themes</li>
+                <li>Auto-calculates Subtotal, Tax %, Discount, Paid Amount &amp; Balance</li>
+                <li>Save drafts locally, export JSON backups &amp; 1-click PDF print</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>Zero Login</span><span>Multi-Currency</span><span>A4 PDF Export</span><span>Offline Ready</span>
+              </div>
+
+              <div class="product-actions">
+                <a href="invoice-tool.html" class="btn btn-gold">
+                  <span>Launch Free Tool</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: OFFLINE IMAGE COMPRESSOR & TARGET KB STUDIO -->
+          <article class="product-card reveal" data-category="free" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <div class="product-visual visual-compressor">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span class="mini-title mono">Image Compressor · Target KB Engine</span>
+                  <span class="mini-pill emerald">OFFLINE PWA</span>
+                </div>
+                <div class="mini-kpis">
+                  <div class="mini-kpi">
+                    <span>Original</span>
+                    <strong>3.8 MB</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Target KB</span>
+                    <strong>100 KB</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Result</span>
+                    <strong>96 KB ✓</strong>
+                  </div>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span>Size Saved</span><div class="bar-track"><div class="bar-fill emerald" style="width: 97%"></div></div></div>
+                  <div class="mini-bar-row"><span>Server Upload</span><div class="bar-track"><div class="bar-fill cyan" style="width: 0%"></div></div></div>
+                </div>
+              </div>
+              <span class="card-badge badge-emerald">100% FREE · OFFLINE</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">Offline Image Compressor Pro</h3>
+                <span class="product-cat mono">Target KB · Zero Upload</span>
+              </div>
+              <p class="product-desc">
+                Compress photos to an exact target size (e.g., 50 KB, 100 KB, 200 KB) for admission forms, CNIC/passport portals &amp; web — 100% inside your browser with batch ZIP export and offline PWA caching.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>Exact Target KB mode (50 KB, 100 KB, 200 KB or custom) with smart binary-search quality</li>
+                <li>Batch compress, resize &amp; convert JPEG / WebP / PNG + side-by-side Before/After slider</li>
+                <li>Zero server uploads — works even when your internet is completely offline</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>Target KB</span><span>Canvas API</span><span>Batch .ZIP</span><span>Offline PWA</span>
+              </div>
+
+              <div class="product-actions">
+                <a href="image-compressor.html" class="btn btn-gold">
+                  <span>Open Compressor</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: UPCOMING SMARTPOS + AI WHATSAPP -->
+          <article class="product-card reveal" data-category="upcoming" data-tilt-card data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <div class="product-visual visual-upcoming">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span class="mini-title mono">SmartPOS + AI WhatsApp</span>
+                  <span class="mini-pill gold">2026 LABS</span>
+                </div>
+                <div class="upcoming-pulse">
+                  <div class="pulse-ring"></div>
+                  <div class="pulse-core mono">AI + POS</div>
+                </div>
+                <div class="upcoming-tags mono">
+                  <span>Barcode POS</span> · <span>Khata Ledger</span> · <span>1-Click WhatsApp Bill</span>
+                </div>
+              </div>
+              <span class="card-badge badge-purple">IN DEVELOPMENT</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">SmartPOS + AI WhatsApp Billing</h3>
+                <span class="product-cat mono">Upcoming Micro-SaaS</span>
+              </div>
+              <p class="product-desc">
+                Next-gen retail POS, stock management, customer udhaar/khata reminders, and instant WhatsApp PDF receipts built for shops, pharmacies, gyms &amp; modern SMEs.
+              </p>
+
+              <ul class="feature-bullets">
+                <li>Fast billing screen + offline-resilient sync for local businesses</li>
+                <li>Auto low-stock warnings &amp; AI daily profit breakdown</li>
+                <li>Direct WhatsApp receipt &amp; balance reminder integration</li>
+              </ul>
+
+              <div class="tech-pills">
+                <span>Node.js</span><span>PostgreSQL</span><span>WhatsApp API</span><span>AI Analytics</span>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn btn-outline" data-open-modal="smartpos">Preview Roadmap</button>
+                <a href="#contact" class="btn btn-primary" data-prefill-service="Custom Business Web App / ERP" data-prefill-note="Hi Rajab, please add me to early access for SmartPOS + AI WhatsApp Billing.">Join Early Access</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FREE TOOLS SPOTLIGHT BANNER ==================== -->
+    <section class="section section-alt" id="tools">
+      <div class="container">
+        <div class="spotlight-banner reveal" data-tilt-card data-tilt-max="4">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="spotlight-content">
+            <span class="section-kicker mono">// FREE BUSINESS TOOLKIT BY RAJAB ALI</span>
+            <h2>Stop Fighting Word &amp; Excel for Invoices.</h2>
+            <p>
+              Use my <strong>100% Free Instant Business Invoice Generator</strong> right in your browser — upload your business logo, pick PKR / AED / USD, add tax or discounts, and download a clean A4 PDF in seconds. No watermark forced, no account required.
+            </p>
+            <div class="spotlight-chips">
+              <span>✓ Zero Signup</span>
+              <span>✓ PKR / AED / USD / GBP / EUR</span>
+              <span>✓ Custom Logo &amp; Brand Colors</span>
+              <span>✓ WhatsApp Summary Share</span>
+            </div>
+            <div class="spotlight-actions">
+              <a href="pdf-studio.html" class="btn btn-gold btn-lg">
+                <span>Letterhead &amp; PDF Editor</span>
+                <span class="pill-mini">NEW</span>
+              </a>
+              <a href="invoice-tool.html" class="btn btn-outline btn-lg">
+                <span>Invoice Generator</span>
+              </a>
+              <a href="image-compressor.html" class="btn btn-outline btn-lg">
+                <span>Image Compressor</span>
+              </a>
+              <a href="qr-studio.html" class="btn btn-outline btn-lg">
+                <span>VIP QR Studio</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="spotlight-roadmap">
+            <div class="roadmap-title mono">ALL 4 FREE STUDIOS — LIVE NOW</div>
+            <div class="roadmap-item">
+              <span class="roadmap-dot live"></span>
+              <div>
+                <strong>Visual Letterhead &amp; PDF Studio</strong>
+                <span>Live now · Edit PDF/Letterheads, Images↔PDF &amp; Merge</span>
+              </div>
+              <a href="pdf-studio.html" class="roadmap-tag live">OPEN</a>
+            </div>
+            <div class="roadmap-item">
+              <span class="roadmap-dot live"></span>
+              <div>
+                <strong>Instant Business Invoice Pro</strong>
+                <span>Live now · A4 PDF &amp; Multi-Currency</span>
+              </div>
+              <a href="invoice-tool.html" class="roadmap-tag live">OPEN</a>
+            </div>
+            <div class="roadmap-item">
+              <span class="roadmap-dot live"></span>
+              <div>
+                <strong>Offline Image Compressor &amp; Resizer</strong>
+                <span>Live now · Exact Target KB (50/100/200 KB)</span>
+              </div>
+              <a href="image-compressor.html" class="roadmap-tag live">OPEN</a>
+            </div>
+            <div class="roadmap-item">
+              <span class="roadmap-dot live"></span>
+              <div>
+                <strong>VIP Smart QR Profile Studio</strong>
+                <span>Live now · Fluid QR, WhatsApp, Wi-Fi &amp; Logo</span>
+              </div>
+              <a href="qr-studio.html" class="roadmap-tag live">OPEN</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HIGH-DEMAND 2026 SERVICES ==================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker mono">// SERVICES &amp; CUSTOM DEVELOPMENT</span>
+          <h2 class="section-title">How I Help Businesses <span class="gradient-text">Save Time &amp; Scale</span></h2>
+          <p class="section-subtitle">
+            Available for direct projects, custom software contracts, and long-term technical partnerships.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal" data-tilt-card data-tilt-max="7">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="service-icon cyan">🏢</div>
+            <h3>Custom Business Web Apps &amp; ERPs</h3>
+            <p>Replace messy Excel spreadsheets with tailored Attendance, Payroll, Inventory, Accounting Ledger, or CRM web applications built on Node.js &amp; PostgreSQL.</p>
+            <ul class="service-list">
+              <li>Role-based security &amp; audit logs</li>
+              <li>Automated PDF &amp; Excel reporting</li>
+              <li>Clean deployment + full backup system</li>
+            </ul>
+            <a href="#contact" class="service-link" data-prefill-service="Custom Business Web App / ERP">Discuss ERP Project →</a>
+          </div>
+
+          <div class="service-card reveal" data-tilt-card data-tilt-max="7">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="service-icon gold">🤖</div>
+            <h3>AI Automation &amp; Smart Assistants</h3>
+            <p>Connect modern AI models to your business operations — automated customer replies, invoice/document data extraction, and n8n/API workflow pipelines.</p>
+            <ul class="service-list">
+              <li>WhatsApp &amp; Website AI support bots</li>
+              <li>PDF/Invoice to Excel AI automation</li>
+              <li>API webhooks &amp; custom AI workflows</li>
+            </ul>
+            <a href="#contact" class="service-link" data-prefill-service="AI Automation & Chatbot">Automate My Business →</a>
+          </div>
+
+          <div class="service-card reveal" data-tilt-card data-tilt-max="7">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="service-icon emerald">⚡</div>
+            <h3>Windows Desktop Apps &amp; Utilities</h3>
+            <p>Fast, modern C# / WPF (.NET) desktop tools and offline-first shop/office software packaged into clean one-click Windows `.exe` installers.</p>
+            <ul class="service-list">
+              <li>Modern dark/light native WPF UI</li>
+              <li>System utilities &amp; offline billing tools</li>
+              <li>Zero-dependency standalone installer</li>
+            </ul>
+            <a href="#contact" class="service-link" data-prefill-service="Windows Desktop App / Utility">Build Desktop Software →</a>
+          </div>
+
+          <div class="service-card reveal" data-tilt-card data-tilt-max="7">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="service-icon purple">🚀</div>
+            <h3>SaaS MVP &amp; Portfolio Websites</h3>
+            <p>Launch your startup MVP, digital product store, or interactive 3D brand website rapidly with clean architecture, mobile responsiveness, and fast performance.</p>
+            <ul class="service-list">
+              <li>2–4 week rapid MVP shipping</li>
+              <li>Interactive 3D &amp; high-conversion UI</li>
+              <li>SEO, speed &amp; free cloud hosting setup</li>
+            </ul>
+            <a href="#contact" class="service-link" data-prefill-service="SaaS MVP / Portfolio Website">Launch My Website / MVP →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & ENGINEERING STACK ==================== -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+          <div class="about-bio reveal">
+              <div class="profile-avatar-wrap">
+                  <img src="images/rajab-profile.jpg"
+                       alt="Rajab Ali"
+                       class="profile-avatar"
+                       data-brand-photo />
+              </div>
+              <span class="section-kicker mono">// ABOUT ME &amp; ENGINEERING FOCUS</span>
+              <h2 class="section-title">Engineering Real Systems, <span class="gradient-text">Not Just Theory.</span></h2>
+              <p>
+                  I'm <strong>Rajab Ali</strong>, a <strong>Full-Stack Software Engineer &amp; Product Builder</strong> currently pursuing my <strong>BS in Computer Engineering (3rd Semester)</strong>. Instead of waiting until graduation to build real software, I design and ship full-stack Web ERPs, PostgreSQL-backed desktop systems, and offline-first browser tools that solve real business and student problems today.
+              </p>
+              <p>
+                  From a 26-table PostgreSQL payroll &amp; ledger ERP (<strong>WorkForce Pro</strong>) and a C# <code>.NET 10</code> + PostgreSQL enterprise complaint system to zero-upload offline utilities (<strong>Invoice Studio</strong>, <strong>Target KB Image Compressor</strong> &amp; <strong>Smart QR Studio</strong>) — my focus is always the same: <em>clean architecture, reliable engineering, and practical software that saves real hours.</em>
+              </p>
+
+              <div class="creator-strip">
+                  <div class="creator-strip-head mono">CONNECT &amp; CODE // PROFILES</div>
+                  <div class="social-pills">
+                      <a href="#" class="social-pill" data-social="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+                      <a href="#" class="social-pill" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                      <a href="#" class="social-pill" data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
+                      <a href="#" class="social-pill" data-social="tiktok" target="_blank" rel="noopener noreferrer">TikTok</a>
+                      <a href="#" class="social-pill accent" data-social="fiverr" target="_blank" rel="noopener noreferrer">Fiverr</a>
+                      <a href="#" class="social-pill accent" data-social="upwork" target="_blank" rel="noopener noreferrer">Upwork</a>
+                  </div>
+              </div>
+          </div>
+
+        <div class="stack-panel reveal">
+          <div class="stack-card">
+            <div class="stack-group">
+              <div class="stack-group-title mono">01 // BACKEND &amp; DATABASES</div>
+              <div class="stack-tags">
+                <span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Prisma ORM</span><span>Npgsql</span><span>REST APIs</span><span>JWT Auth &amp; RBAC</span><span>PDFKit / ExcelJS</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <div class="stack-group-title mono">02 // FRONTEND &amp; OFFLINE PWAs</div>
+              <div class="stack-tags">
+                <span>HTML5 Canvas</span><span>Modern CSS3</span><span>Vanilla JavaScript</span><span>PWA / Service Workers</span><span>3D Canvas &amp; CSS3D</span><span>Dark/Light Systems</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <div class="stack-group-title mono">03 // DESKTOP &amp; SYSTEMS</div>
+              <div class="stack-tags">
+                <span>C#</span><span>.NET 10 Windows</span><span>WPF</span><span>WinForms</span><span>Windows Telemetry</span><span>Standalone Installers</span><span>Git &amp; Deployment</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <div class="stack-group-title mono">04 // AI WORKFLOWS &amp; PRODUCT BUILDING</div>
+              <div class="stack-tags">
+                <span>AI-Accelerated Engineering</span><span>Prompt Architecture</span><span>Workflow Automation</span><span>Relational DB Design</span><span>Rapid MVP Shipping</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & PROJECT INQUIRY HUB ==================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker mono">// LET'S BUILD SOMETHING GREAT</span>
+          <h2 class="section-title">Start a Project or <span class="gradient-text">Request a Demo</span></h2>
+          <p class="section-subtitle">
+            Send your project idea directly via WhatsApp or Email — fast response in English or Urdu.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Direct Channels -->
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <h3>Direct Channels</h3>
+              <p class="contact-lead">Prefer chatting directly or hiring through a freelance marketplace? Pick your favorite platform below.</p>
+
+              <div class="channel-list">
+                <a href="#" class="channel-item" id="directWhatsappLink" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon emerald">💬</span>
+                  <div>
+                    <strong>WhatsApp Instant Chat</strong>
+                    <span data-contact="whatsappDisplay">+92 300 0000000</span>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+
+                <a href="#" class="channel-item" id="directEmailLink">
+                  <span class="channel-icon cyan">✉️</span>
+                  <div>
+                    <strong>Email</strong>
+                    <span data-contact="email">hello@rajabali.dev</span>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+
+                <a href="#" class="channel-item" data-social="fiverr" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon gold">🟢</span>
+                  <div>
+                    <strong>Hire on Fiverr</strong>
+                    <span>Fixed-price packages &amp; secure escrow</span>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+
+                <a href="#" class="channel-item" data-social="upwork" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon purple">💼</span>
+                  <div>
+                    <strong>Hire on Upwork</strong>
+                    <span>Hourly &amp; milestone software contracts</span>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Smart Inquiry Form -->
+          <div class="contact-form-wrap reveal">
+            <form class="contact-form" id="inquiryForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="clientName">Your Name *</label>
+                  <input type="text" id="clientName" placeholder="e.g. Ahmed Khan / Sarah" required />
+                </div>
+                <div class="field">
+                  <label for="clientContact">Email or WhatsApp *</label>
+                  <input type="text" id="clientContact" placeholder="you@company.com or +971..." required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="projectType">What Do You Need?</label>
+                  <select id="projectType">
+                    <option value="Custom Business Web App / ERP">Custom Business Web App / ERP (WorkForce Pro)</option>
+                    <option value="AI Automation & Chatbot">AI Automation &amp; Smart Assistant</option>
+                    <option value="Windows Desktop App / Utility">Windows Desktop App / TempCleaner VIP</option>
+                    <option value="SaaS MVP / Portfolio Website">SaaS MVP / 3D Portfolio Website</option>
+                    <option value="Other Inquiry">Other Inquiry / Collaboration</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="projectBudget">Estimated Budget</label>
+                  <select id="projectBudget">
+                    <option value="Flexible / Need Quote">Flexible / Need a Quote</option>
+                    <option value="Under $300">Under $300 / PKR 80k</option>
+                    <option value="$300 - $1,000">$300 – $1,000</option>
+                    <option value="$1,000 - $3,000+">$1,000 – $3,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="projectMessage">Project Details *</label>
+                <textarea id="projectMessage" rows="4" placeholder="Tell me briefly about your business, software idea, or which product demo you want..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="sendWhatsappBtn">
+                  <span>Send via WhatsApp</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="sendEmailBtn">
+                  <span>Send via Email</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="copyInquiryBtn" title="Copy formatted message">
+                  <span>Copy Text</span>
+                </button>
+              </div>
+              <p class="form-hint">Opens WhatsApp or your Email app with your formatted message ready to send — zero spam, instant reply.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo sm brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <div>
+          <strong data-brand="name">Rajab Ali</strong>
+          <span class="footer-sub">Full-Stack Software Engineer · BS Computer Engineering</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#products">Software</a>
+        <a href="pdf-studio.html">PDF &amp; Letterhead Studio</a>
+        <a href="invoice-tool.html">Invoice Tool</a>
+        <a href="image-compressor.html">Image Compressor</a>
+        <a href="qr-studio.html">QR Studio</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-copy">
+        © <span id="currentYear">2026</span> <span data-brand="name">Rajab Ali</span>. Built with precision &amp; 3D craft.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div class="modal-header">
+        <span class="card-badge badge-gold" id="modalBadge">FLAGSHIP</span>
+        <h3 id="modalTitle">Product Name</h3>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-ideal">
+          <span class="mono">IDEAL FOR:</span>
+          <span id="modalIdealFor"></span>
+        </div>
+        <p id="modalSummary"></p>
+        <h4 class="modal-section-title mono">KEY CAPABILITIES &amp; MODULES</h4>
+        <ul class="feature-bullets modal-list" id="modalHighlights"></ul>
+        <h4 class="modal-section-title mono">TECHNOLOGY STACK</h4>
+        <div class="tech-pills" id="modalTech"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="#contact" class="btn btn-primary" id="modalPrimaryCta">Request Demo / Order</a>
+        <button type="button" class="btn btn-outline" id="modalDismissBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Classic script order guarantees 100% offline file:// + static host compatibility -->
+  <script src="js/site-config.js"></script>
+  <script src="js/3d-engine.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

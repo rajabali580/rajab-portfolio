@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Instant Business Invoice Generator — by Rajab Ali</title>
+  <meta name="description" content="Create clean, print-ready A4 PDF business invoices in seconds. Multi-currency (PKR, AED, USD, GBP, EUR), custom logo upload, auto tax/discount calculation — 100% free &amp; private." />
+  <meta name="theme-color" content="#060B18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/app-icon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/invoice-tool.css" />
+</head>
+<body class="tool-page">
+  <!-- ==================== TOOL NAVBAR (HIDDEN ON PRINT) ==================== -->
+  <header class="navbar no-print" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Back to Rajab Ali Portfolio">
+        <span class="brand-logo brand-logo-photo">
+          <img src="images/rajab-profile.jpg" alt="Rajab Ali" class="brand-logo-img" data-brand-photo />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Rajab Ali</span>
+          <span class="brand-sub">FREE INVOICE STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="offline-status-pill mono" data-offline-badge title="Works privately in your browser — offline ready">
+          <span class="offline-status-dot"></span>
+          <span data-offline-text>100% Local Engine</span>
+        </span>
+        <a href="pdf-studio.html" class="btn btn-ghost btn-sm">PDF Editor</a>
+        <a href="image-compressor.html" class="btn btn-ghost btn-sm">Image Compressor</a>
+        <a href="qr-studio.html" class="btn btn-ghost btn-sm">QR Studio</a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Portfolio</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark and Light theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" id="topPrintBtn">Download / Print PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOOL WORKSPACE ==================== -->
+  <main class="tool-main">
+    <!-- Top Intro + Action Toolbar (Hidden on Print) -->
+    <section class="tool-toolbar-wrap no-print">
+      <div class="container tool-toolbar">
+        <div>
+          <span class="section-kicker mono">// 100% FREE · ZERO SIGNUP · PRIVATE IN YOUR BROWSER</span>
+          <h1 class="tool-heading">Instant Business <span class="gradient-text">Invoice Generator</span></h1>
+        </div>
+
+        <div class="toolbar-buttons">
+          <button type="button" class="btn btn-ghost btn-sm" id="loadSampleBtn">Load Sample</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">Export JSON</button>
+          <label class="btn btn-ghost btn-sm file-trigger">
+            Import JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-outline btn-sm" id="shareWhatsappBtn">WhatsApp Summary</button>
+          <button type="button" class="btn btn-ghost btn-sm danger-text" id="resetFormBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Left Editor + Right Live A4 Preview -->
+    <div class="container workspace-grid">
+      <!-- ==================== LEFT EDITOR PANE (HIDDEN ON PRINT) ==================== -->
+      <aside class="editor-pane no-print" aria-label="Invoice Editor Controls">
+        <!-- 1. Document Meta & Style -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>1. Invoice Setup &amp; Theme</h2>
+            <span class="autosave-pill mono" id="autosaveStatus">Auto-Saved</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="docType">Document Title</label>
+              <select id="docType">
+                <option value="INVOICE">INVOICE</option>
+                <option value="TAX INVOICE">TAX INVOICE</option>
+                <option value="PROFORMA INVOICE">PROFORMA INVOICE</option>
+                <option value="QUOTATION">QUOTATION</option>
+                <option value="RECEIPT">PAYMENT RECEIPT</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="invStatus">Status Badge</label>
+              <select id="invStatus">
+                <option value="UNPAID">UNPAID</option>
+                <option value="PAID">PAID</option>
+                <option value="PARTIAL">PARTIALLY PAID</option>
+                <option value="DRAFT">DRAFT</option>
+                <option value="NONE">Hide Badge</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="invNumber">Invoice #</label>
+              <div class="input-with-btn">
+                <input type="text" id="invNumber" value="INV-2026-001" />
+                <button type="button" class="mini-icon-btn" id="regenNumberBtn" title="Generate new number">↻</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="issueDate">Issue Date</label>
+              <input type="date" id="issueDate" />
+            </div>
+            <div class="field">
+              <label for="dueDate">Due Date</label>
+              <input type="date" id="dueDate" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="currencySelect">Currency</label>
+              <select id="currencySelect">
+                <option value="PKR">PKR — Pakistani Rupee (Rs.)</option>
+                <option value="AED">AED — UAE Dirham (AED)</option>
+                <option value="USD">USD — US Dollar ($)</option>
+                <option value="GBP">GBP — British Pound (£)</option>
+                <option value="EUR">EUR — Euro (€)</option>
+                <option value="SAR">SAR — Saudi Riyal (SAR)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Invoice Brand Color</label>
+              <div class="swatch-row" id="colorSwatches" role="radiogroup" aria-label="Invoice accent color">
+                <button type="button" class="swatch active" data-color="#0EA5E9" style="--sw:#0EA5E9" title="Cyan Tech"></button>
+                <button type="button" class="swatch" data-color="#0F172A" style="--sw:#0F172A" title="Executive Slate"></button>
+                <button type="button" class="swatch" data-color="#059669" style="--sw:#059669" title="Emerald"></button>
+                <button type="button" class="swatch" data-color="#D97706" style="--sw:#D97706" title="VIP Gold"></button>
+                <button type="button" class="swatch" data-color="#2563EB" style="--sw:#2563EB" title="Royal Blue"></button>
+                <button type="button" class="swatch" data-color="#E11D48" style="--sw:#E11D48" title="Crimson"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Business (From) Details -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>2. From (Your Business)</h2>
+            <div class="logo-controls">
+              <label class="btn btn-outline btn-xs file-trigger">
+                Upload Logo
+                <input type="file" id="logoUpload" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-xs" id="removeLogoBtn" style="display:none;">Remove</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fromName">Business / Your Name</label>
+              <input type="text" id="fromName" placeholder="e.g. Rajab Tech Solutions" />
+            </div>
+            <div class="field">
+              <label for="fromTaxId">NTN / TRN / Tagline (Optional)</label>
+              <input type="text" id="fromTaxId" placeholder="e.g. Software &amp; IT Services" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fromPhone">Phone / WhatsApp</label>
+              <input type="text" id="fromPhone" placeholder="+92 300 0000000" />
+            </div>
+            <div class="field">
+              <label for="fromEmail">Email / Website</label>
+              <input type="text" id="fromEmail" placeholder="billing@company.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fromAddress">Business Address</label>
+            <input type="text" id="fromAddress" placeholder="Office / Street, City, Country" />
+          </div>
+        </div>
+
+        <!-- 3. Client (Bill To) Details -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>3. Bill To (Client)</h2>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="toName">Client / Company Name</label>
+              <input type="text" id="toName" placeholder="e.g. Horizon Technical Services LLC" />
+            </div>
+            <div class="field">
+              <label for="toContact">Client Email / Phone</label>
+              <input type="text" id="toContact" placeholder="accounts@client.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="toAddress">Client Address</label>
+            <input type="text" id="toAddress" placeholder="Dubai, UAE / Lahore, Pakistan" />
+          </div>
+        </div>
+
+        <!-- 4. Line Items -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>4. Items &amp; Services</h2>
+            <button type="button" class="btn btn-primary btn-xs" id="addItemBtn">+ Add Item</button>
+          </div>
+
+          <div class="items-editor-list" id="itemsEditorList">
+            <!-- Dynamically populated by invoice-tool.js -->
+          </div>
+        </div>
+
+        <!-- 5. Tax, Discount & Payment Summary -->
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h2>5. Totals, Tax &amp; Payment</h2>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="taxRate">Tax / VAT / GST (%)</label>
+              <input type="number" id="taxRate" min="0" max="100" step="0.5" value="0" />
+            </div>
+            <div class="field">
+              <label for="taxLabel">Tax Label</label>
+              <input type="text" id="taxLabel" value="Tax / VAT" placeholder="VAT / GST" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="discountType">Discount Type</label>
+              <select id="discountType">
+                <option value="percent">Percent (%)</option>
+                <option value="fixed">Fixed Amount</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="discountValue">Discount</label>
+              <input type="number" id="discountValue" min="0" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label for="extraFee">Shipping / Extra</label>
+              <input type="number" id="extraFee" min="0" step="0.01" value="0" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="amountPaid">Amount Already Paid</label>
+              <input type="number" id="amountPaid" min="0" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label for="signatoryName">Authorized Signatory</label>
+              <input type="text" id="signatoryName" placeholder="e.g. Rajab Ali" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="paymentNotes">Bank / Payment Instructions &amp; Notes</label>
+            <textarea id="paymentNotes" rows="3" placeholder="Bank Name, Account Title, IBAN / JazzCash / EasyPaisa / Payment terms..."></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="showCreditToggle" checked />
+            <span>Show subtle "Created with Rajab Ali Free Invoice Tool" footer (optional — free to hide!)</span>
+          </label>
+        </div>
+
+        <!-- Primary Action Bar -->
+        <div class="editor-cta-bar">
+          <button type="button" class="btn btn-gold btn-lg full-width" id="mainPrintBtn">
+            <span>Download / Print Clean A4 PDF</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ==================== RIGHT LIVE A4 PAPER PREVIEW ==================== -->
+      <section class="preview-pane" aria-label="Live Invoice A4 Preview">
+        <div class="preview-bar no-print">
+          <span class="mono">LIVE A4 PAPER PREVIEW</span>
+          <span class="preview-tip">Print dialog → Choose "Save as PDF" → Margins: None / Default</span>
+        </div>
+
+        <div class="a4-stage">
+          <article class="invoice-paper" id="invoicePaper" style="--inv-accent: #0EA5E9;">
+            <div class="paper-accent-bar"></div>
+
+            <!-- Header -->
+            <header class="paper-header">
+              <div class="paper-from">
+                <img id="pvLogo" class="paper-logo" alt="Business Logo" style="display:none;" />
+                <h2 class="paper-company" id="pvFromName">Your Business Name</h2>
+                <div class="paper-tagline" id="pvFromTaxId"></div>
+                <div class="paper-meta-lines" id="pvFromDetails"></div>
+              </div>
+
+              <div class="paper-title-block">
+                <div class="paper-doc-type" id="pvDocType">INVOICE</div>
+                <div class="paper-status-badge" id="pvStatus">UNPAID</div>
+                <table class="paper-meta-table">
+                  <tr><td>Invoice #:</td><td class="mono" id="pvNumber">INV-2026-001</td></tr>
+                  <tr><td>Issue Date:</td><td id="pvIssueDate">—</td></tr>
+                  <tr><td>Due Date:</td><td id="pvDueDate">—</td></tr>
+                </table>
+              </div>
+            </header>
+
+            <!-- Bill To -->
+            <section class="paper-billto">
+              <div class="paper-section-label">BILL TO</div>
+              <div class="paper-client-name" id="pvToName">Client Name</div>
+              <div class="paper-client-details" id="pvToDetails"></div>
+            </section>
+
+            <!-- Line Items Table -->
+            <table class="paper-items-table">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th class="col-desc">Description</th>
+                  <th class="col-qty">Qty</th>
+                  <th class="col-rate">Unit Price</th>
+                  <th class="col-amt">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pvItemsBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+
+            <!-- Totals & Notes Grid -->
+            <section class="paper-bottom-grid">
+              <div class="paper-notes-box">
+                <div class="paper-section-label">PAYMENT DETAILS &amp; NOTES</div>
+                <p class="paper-notes-text" id="pvNotes"></p>
+              </div>
+
+              <div class="paper-totals-box">
+                <div class="total-row">
+                  <span>Subtotal</span>
+                  <strong id="pvSubtotal">0.00</strong>
+                </div>
+                <div class="total-row" id="pvDiscountRow" style="display:none;">
+                  <span id="pvDiscountLabel">Discount</span>
+                  <strong id="pvDiscount">-0.00</strong>
+                </div>
+                <div class="total-row" id="pvTaxRow" style="display:none;">
+                  <span id="pvTaxLabel">Tax</span>
+                  <strong id="pvTax">0.00</strong>
+                </div>
+                <div class="total-row" id="pvExtraRow" style="display:none;">
+                  <span>Shipping / Extra</span>
+                  <strong id="pvExtra">0.00</strong>
+                </div>
+                <div class="total-row grand">
+                  <span>Grand Total</span>
+                  <strong id="pvGrandTotal">0.00</strong>
+                </div>
+                <div class="total-row paid-row" id="pvPaidRow" style="display:none;">
+                  <span>Amount Paid</span>
+                  <strong id="pvPaid">-0.00</strong>
+                </div>
+                <div class="total-row balance-row" id="pvBalanceRow" style="display:none;">
+                  <span>Balance Due</span>
+                  <strong id="pvBalance">0.00</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- Signature & Footer -->
+            <footer class="paper-footer">
+              <div class="paper-sign-wrap" id="pvSignWrap">
+                <div class="paper-sign-line"></div>
+                <div class="paper-sign-name" id="pvSignName">Authorized Signatory</div>
+              </div>
+              <div class="paper-credit" id="pvCredit">
+                Generated free with Rajab Ali Invoice Studio · rajabali.dev
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Conversion Promo Footer (Hidden on Print) -->
+    <section class="tool-promo-wrap no-print">
+      <div class="container">
+        <div class="tool-promo-card">
+          <div>
+            <span class="section-kicker mono">// NEED FULL BUSINESS AUTOMATION?</span>
+            <h3>Want Custom Payroll, Attendance, Inventory or ERP Software?</h3>
+            <p>I build tailored Web ERPs (like <strong>WorkForce Pro</strong>), Windows Desktop Tools, and AI WhatsApp Automations for growing businesses.</p>
+          </div>
+          <a href="index.html#contact" class="btn btn-primary btn-lg">Hire Rajab Ali →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/invoice-tool.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
